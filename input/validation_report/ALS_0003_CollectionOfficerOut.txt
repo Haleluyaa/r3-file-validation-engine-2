@@ -1,0 +1,4 @@
+14764496002002030002189000  ACCOUNT NOT ACTIVE                                  	
+14764496002002030002333000  INPUT DUPLICATE                                     	
+14764497064049701501913000  ACCOUNT NOT ACTIVE                                  	
+49707008727                 GET AMXREF ERROR                                            

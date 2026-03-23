@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.14.2 on darwin)" generated="2026-03-21T11:43:23.718305" rpa="false" schemaversion="5">
+<suite id="s1" name="Test" source="/Users/thanawitchaisuphapsirikun/Works/SCB/FeedFile/testcase/test.robot">
+<test id="s1-t1" name="Test Load Format Types By Excel" line="5">
+<kw name="Load Format Types By Excel" owner="keywords">
+<kw name="Load Excel Input" owner="ImportData">
+<msg time="2026-03-21T11:43:23.794304" level="INFO">./../Input/test.xlsx</msg>
+<msg time="2026-03-21T11:43:23.794351" level="FAIL">FileNotFoundError: [Errno 2] No such file or directory: './../Input/test.xlsx'</msg>
+<var>${data}</var>
+<arg>${sheet_name}</arg>
+<arg>${cur}</arg>
+<arg>${file}</arg>
+<status status="FAIL" start="2026-03-21T11:43:23.794212" elapsed="0.001053">FileNotFoundError: [Errno 2] No such file or directory: './../Input/test.xlsx'</status>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<var>${format_dict}</var>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="NOT RUN" start="2026-03-21T11:43:23.795451" elapsed="0.000010"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Create Dictionary" owner="BuiltIn">
+<var>${field}</var>
+<arg>pattern=${element['Pattern']}</arg>
+<arg>fail_message=${element['Fail message']}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="NOT RUN" start="2026-03-21T11:43:23.795542" elapsed="0.000006"/>
+</kw>
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${format_dict}</arg>
+<arg>${element['Excel']}</arg>
+<arg>${field}</arg>
+<doc>Adds the given ``key_value_pairs`` and/or ``items`` to the ``dictionary``.</doc>
+<status status="NOT RUN" start="2026-03-21T11:43:23.795574" elapsed="0.000005"/>
+</kw>
+<var name="${element}"/>
+<status status="NOT RUN" start="2026-03-21T11:43:23.795515" elapsed="0.000081"/>
+</iter>
+<var>${element}</var>
+<value>@{data}</value>
+<status status="NOT RUN" start="2026-03-21T11:43:23.795486" elapsed="0.000121"/>
+</for>
+<return>
+<value>${format_dict}</value>
+<status status="NOT RUN" start="2026-03-21T11:43:23.795622" elapsed="0.000007"/>
+</return>
+<var>${data}</var>
+<arg>Sheet1</arg>
+<arg>.</arg>
+<arg>test.xlsx</arg>
+<status status="FAIL" start="2026-03-21T11:43:23.794061" elapsed="0.001607">FileNotFoundError: [Errno 2] No such file or directory: './../Input/test.xlsx'</status>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>${data}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-03-21T11:43:23.795720" elapsed="0.000006"/>
+</kw>
+<status status="FAIL" start="2026-03-21T11:43:23.793780" elapsed="0.002004">FileNotFoundError: [Errno 2] No such file or directory: './../Input/test.xlsx'</status>
+</test>
+<status status="FAIL" start="2026-03-21T11:43:23.718809" elapsed="0.077100"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Test" id="s1" pass="0" fail="1" skip="0">Test</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2026-03-21T11:43:23.730470" level="WARN">Error in file '/Users/thanawitchaisuphapsirikun/Works/SCB/FeedFile/resources/keywords.robot' on line 14: The '[Return]' setting is deprecated. Use the 'RETURN' statement instead.</msg>
+</errors>
+</robot>

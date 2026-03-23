@@ -1,0 +1,10 @@
+# Robot Framework
+robotframework
+
+# Robot Framework Libraries
+robotframework-requests
+robotframework-jsonlibrary
+
+# Python Libraries
+openpyxl
+XlsxWriter
