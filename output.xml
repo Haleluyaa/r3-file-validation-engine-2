@@ -1,63 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.4.2 (Python 3.14.2 on darwin)" generated="2026-03-21T11:43:23.718305" rpa="false" schemaversion="5">
-<suite id="s1" name="Test" source="/Users/thanawitchaisuphapsirikun/Works/SCB/FeedFile/testcase/test.robot">
-<test id="s1-t1" name="Test Load Format Types By Excel" line="5">
-<kw name="Load Format Types By Excel" owner="keywords">
-<kw name="Load Excel Input" owner="ImportData">
-<msg time="2026-03-21T11:43:23.794304" level="INFO">./../Input/test.xlsx</msg>
-<msg time="2026-03-21T11:43:23.794351" level="FAIL">FileNotFoundError: [Errno 2] No such file or directory: './../Input/test.xlsx'</msg>
+<robot generator="Robot 6.1.1 (Python 3.10.1 on darwin)" generated="20260326 11:18:19.389" rpa="false" schemaversion="4">
+<suite id="s1" name="Script" source="/Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine/testcase/Script.robot">
+<test id="s1-t1" name="Check Report Format" line="5">
+<kw name="Load Format Types By Excel" library="keywords">
+<var>${format_types}</var>
+<arg>${SHEET_FORMAT}</arg>
+<arg>/Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine/testcase</arg>
+<arg>${FILE_NAME}</arg>
+<kw name="ImportData.load_excel_input">
 <var>${data}</var>
 <arg>${sheet_name}</arg>
 <arg>${cur}</arg>
 <arg>${file}</arg>
-<status status="FAIL" start="2026-03-21T11:43:23.794212" elapsed="0.001053">FileNotFoundError: [Errno 2] No such file or directory: './../Input/test.xlsx'</status>
+<msg timestamp="20260326 11:18:19.422" level="FAIL">No keyword with name 'ImportData.load_excel_input' found.</msg>
+<status status="FAIL" starttime="20260326 11:18:19.422" endtime="20260326 11:18:19.423"/>
 </kw>
-<kw name="Create Dictionary" owner="BuiltIn">
+<kw name="Create Dictionary" library="BuiltIn">
 <var>${format_dict}</var>
 <doc>Creates and returns a dictionary based on the given ``items``.</doc>
-<status status="NOT RUN" start="2026-03-21T11:43:23.795451" elapsed="0.000010"/>
+<status status="NOT RUN" starttime="20260326 11:18:19.424" endtime="20260326 11:18:19.424"/>
 </kw>
 <for flavor="IN">
+<var>${element}</var>
+<value>@{data}</value>
 <iter>
-<kw name="Create Dictionary" owner="BuiltIn">
+<var name="${element}"/>
+<kw name="Create Dictionary" library="BuiltIn">
 <var>${field}</var>
 <arg>pattern=${element['Pattern']}</arg>
 <arg>fail_message=${element['Fail message']}</arg>
 <doc>Creates and returns a dictionary based on the given ``items``.</doc>
-<status status="NOT RUN" start="2026-03-21T11:43:23.795542" elapsed="0.000006"/>
+<status status="NOT RUN" starttime="20260326 11:18:19.425" endtime="20260326 11:18:19.425"/>
 </kw>
-<kw name="Set To Dictionary" owner="Collections">
+<kw name="Set To Dictionary" library="Collections">
 <arg>${format_dict}</arg>
 <arg>${element['Excel']}</arg>
 <arg>${field}</arg>
 <doc>Adds the given ``key_value_pairs`` and/or ``items`` to the ``dictionary``.</doc>
-<status status="NOT RUN" start="2026-03-21T11:43:23.795574" elapsed="0.000005"/>
+<status status="NOT RUN" starttime="20260326 11:18:19.425" endtime="20260326 11:18:19.425"/>
 </kw>
-<var name="${element}"/>
-<status status="NOT RUN" start="2026-03-21T11:43:23.795515" elapsed="0.000081"/>
+<status status="NOT RUN" starttime="20260326 11:18:19.424" endtime="20260326 11:18:19.425"/>
 </iter>
-<var>${element}</var>
-<value>@{data}</value>
-<status status="NOT RUN" start="2026-03-21T11:43:23.795486" elapsed="0.000121"/>
+<status status="NOT RUN" starttime="20260326 11:18:19.424" endtime="20260326 11:18:19.425"/>
 </for>
 <return>
 <value>${format_dict}</value>
-<status status="NOT RUN" start="2026-03-21T11:43:23.795622" elapsed="0.000007"/>
+<status status="NOT RUN" starttime="20260326 11:18:19.425" endtime="20260326 11:18:19.425"/>
 </return>
-<var>${data}</var>
-<arg>Sheet1</arg>
-<arg>.</arg>
-<arg>test.xlsx</arg>
-<status status="FAIL" start="2026-03-21T11:43:23.794061" elapsed="0.001607">FileNotFoundError: [Errno 2] No such file or directory: './../Input/test.xlsx'</status>
+<status status="FAIL" starttime="20260326 11:18:19.420" endtime="20260326 11:18:19.425"/>
 </kw>
-<kw name="Log" owner="BuiltIn">
-<arg>${data}</arg>
-<doc>Logs the given message with the given level.</doc>
-<status status="NOT RUN" start="2026-03-21T11:43:23.795720" elapsed="0.000006"/>
+<kw name="ImportData.load_excel_input">
+<var>${data_input}</var>
+<arg>${SHEET_NAME}</arg>
+<arg>/Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine/testcase</arg>
+<arg>${FILE_NAME}</arg>
+<status status="NOT RUN" starttime="20260326 11:18:19.427" endtime="20260326 11:18:19.427"/>
 </kw>
-<status status="FAIL" start="2026-03-21T11:43:23.793780" elapsed="0.002004">FileNotFoundError: [Errno 2] No such file or directory: './../Input/test.xlsx'</status>
+<kw name="Validate Report file" library="keywords">
+<arg>${format_types}</arg>
+<arg>${data_input}</arg>
+<status status="NOT RUN" starttime="20260326 11:18:19.428" endtime="20260326 11:18:19.428"/>
+</kw>
+<status status="FAIL" starttime="20260326 11:18:19.420" endtime="20260326 11:18:19.428">No keyword with name 'ImportData.load_excel_input' found.</status>
 </test>
-<status status="FAIL" start="2026-03-21T11:43:23.718809" elapsed="0.077100"/>
+<status status="FAIL" starttime="20260326 11:18:19.391" endtime="20260326 11:18:19.428"/>
 </suite>
 <statistics>
 <total>
@@ -66,10 +72,65 @@
 <tag>
 </tag>
 <suite>
-<stat name="Test" id="s1" pass="0" fail="1" skip="0">Test</stat>
+<stat pass="0" fail="1" skip="0" id="s1" name="Script">Script</stat>
 </suite>
 </statistics>
 <errors>
-<msg time="2026-03-21T11:43:23.730470" level="WARN">Error in file '/Users/thanawitchaisuphapsirikun/Works/SCB/FeedFile/resources/keywords.robot' on line 14: The '[Return]' setting is deprecated. Use the 'RETURN' statement instead.</msg>
+<msg timestamp="20260326 11:18:19.406" level="ERROR">Error in file '/Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine/resources/Libraries.resource' on line 2: Importing library '/Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine/lib/ImportData.py' failed: ModuleNotFoundError: No module named 'openpyxl'
+Traceback (most recent call last):
+  File "/Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine/lib/ImportData.py", line 1, in &lt;module&gt;
+    import openpyxl
+PYTHONPATH:
+  /Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine/lib
+  /Users/s96681/.vscode/extensions/robocorp.robotframework-lsp-1.13.0/src/robotframework_debug_adapter
+  /Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine
+  /Users/s96681/.vscode/extensions/robocorp.robotframework-lsp-1.13.0/src
+  /Users/s96681/.vscode/extensions/robocorp.robotframework-lsp-1.13.0/src/robotframework_ls/vendored
+  /Library/Frameworks/Python.framework/Versions/3.10/lib/python310.zip
+  /Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10
+  /Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/lib-dynload
+  /Users/s96681/Library/Python/3.10/lib/python/site-packages
+  /Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages</msg>
+<msg timestamp="20260326 11:18:19.408" level="ERROR">Error in file '/Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine/resources/Libraries.resource' on line 3: Importing library '/Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine/lib/ExportExcel.py' failed: ModuleNotFoundError: No module named 'xlsxwriter'
+Traceback (most recent call last):
+  File "/Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine/lib/ExportExcel.py", line 1, in &lt;module&gt;
+    from xlsxwriter import Workbook as wb
+PYTHONPATH:
+  /Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine/lib
+  /Users/s96681/.vscode/extensions/robocorp.robotframework-lsp-1.13.0/src/robotframework_debug_adapter
+  /Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine
+  /Users/s96681/.vscode/extensions/robocorp.robotframework-lsp-1.13.0/src
+  /Users/s96681/.vscode/extensions/robocorp.robotframework-lsp-1.13.0/src/robotframework_ls/vendored
+  /Library/Frameworks/Python.framework/Versions/3.10/lib/python310.zip
+  /Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10
+  /Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/lib-dynload
+  /Users/s96681/Library/Python/3.10/lib/python/site-packages
+  /Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages</msg>
+<msg timestamp="20260326 11:18:19.418" level="ERROR">Error in file '/Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine/resources/Libraries.resource' on line 9: Importing library 'JSONLibrary' failed: ModuleNotFoundError: No module named 'JSONLibrary'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  /Users/s96681/.vscode/extensions/robocorp.robotframework-lsp-1.13.0/src/robotframework_debug_adapter
+  /Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine
+  /Users/s96681/.vscode/extensions/robocorp.robotframework-lsp-1.13.0/src
+  /Users/s96681/.vscode/extensions/robocorp.robotframework-lsp-1.13.0/src/robotframework_ls/vendored
+  /Library/Frameworks/Python.framework/Versions/3.10/lib/python310.zip
+  /Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10
+  /Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/lib-dynload
+  /Users/s96681/Library/Python/3.10/lib/python/site-packages
+  /Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages</msg>
+<msg timestamp="20260326 11:18:19.418" level="ERROR">Error in file '/Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine/resources/Libraries.resource' on line 10: Importing library 'RequestsLibrary' failed: ModuleNotFoundError: No module named 'RequestsLibrary'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  /Users/s96681/.vscode/extensions/robocorp.robotframework-lsp-1.13.0/src/robotframework_debug_adapter
+  /Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine
+  /Users/s96681/.vscode/extensions/robocorp.robotframework-lsp-1.13.0/src
+  /Users/s96681/.vscode/extensions/robocorp.robotframework-lsp-1.13.0/src/robotframework_ls/vendored
+  /Library/Frameworks/Python.framework/Versions/3.10/lib/python310.zip
+  /Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10
+  /Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/lib-dynload
+  /Users/s96681/Library/Python/3.10/lib/python/site-packages
+  /Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages</msg>
 </errors>
 </robot>
