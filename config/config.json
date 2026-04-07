@@ -1,0 +1,16 @@
+{
+    "base_path": "/Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine",
+    "execute": [
+        "test_job_01"
+    ],
+    "Job_configured": {
+        "test_job_01": {
+            "input_excel": "input/excel/Feedfile_Validate_Tools.xlsx",
+            "sheet_name": "Example 1",
+            "sheet_format": "Type",
+            "sheet_field": "Field",
+            "input_file": "input/validation_report/ALS_LN_NOTICE_20210516.txt",
+            "output_result": "validation_result"
+        }
+    }
+}

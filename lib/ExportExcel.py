@@ -1,10 +1,11 @@
 from xlsxwriter import Workbook as wb
 from datetime import datetime
+from lib.common import base_path
+import os
 
-def export_excel(cur_dir, data_test, file_name):
-
-    time = datetime.now().strftime('%Y%m%d-%H-%M-%S')
-    workbook = wb(cur_dir + '/../output/' + file_name + '_' + time + '.xlsx')
+def export_excel(data_test, file_name):
+    output_path = os.path.normpath(os.path.join(base_path, 'output'))
+    workbook = wb(os.path.join(output_path, f"{file_name}"))
     worksheet = workbook.add_worksheet("Summary")
 
     header_format = workbook.add_format({'bold': True, 'font_color': 'white', 'border': 1, 'bg_color': '#0070C0', 'font_size': 8})

@@ -1,0 +1,7 @@
+*.pyc
+*.pyo
+*.DS_Store
+venv/
+lib/__pycache__/
+report/
+output/

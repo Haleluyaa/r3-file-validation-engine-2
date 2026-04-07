@@ -3,8 +3,8 @@ Resource    ../resources/Libraries.resource
 
 *** Keywords ***
 Load Format Types By Excel
-    [Arguments]    ${sheet_name}    ${cur}    ${file}
-    ${data}=   ImportData.load_excel_input    ${sheet_name}    ${cur}    ${file}
+    [Arguments]    ${sheet_name}    ${file}
+    ${data}=   ImportData.load_excel_input    ${sheet_name}    ${file}
     ${format_dict}=   Create Dictionary
     FOR    ${element}    IN    @{data}
         ${field}=   Create Dictionary    pattern=${element['Pattern']}    fail_message=${element['Fail message']}
@@ -18,7 +18,7 @@ Validate Decimal Point
     Run Keyword If    '${rule}' == 'N/A'    Return From Keyword
     ${expected}=   Convert To Integer   ${rule}
     ${match}=   Should Match Regexp    ${value}    ${pattern}
-    ${rc}=    Run Keyword And Ignore Error    Should Not Be Equal As Strings    ${match}    None    msg=Value "$K{value}" does not have ${expected} decimal places. 
+    ${rc}=    Run Keyword And Ignore Error    Should Not Be Equal As Strings    ${match}    None    msg=Value "${value}" does not have ${expected} decimal places. 
     IF    '${rc}' == 'FAIL'
         Set To Dictionary    ${status}    result=FAIL
     END
@@ -36,11 +36,12 @@ Validate Mandatory
     END
     RETURN    ${status}
 
-Valdidate Allow Null
+Validate Allow Null
     [Arguments]    ${allow_null}    ${value}    ${status}
     IF   '${allow_null}' == 'N' and '${value}' == ''
         ${rc}=   Run Keyword And Ignore Error   Should Not Be Empty   ${value}
-        IF   '${rc}' == 'FAIL'
+        Log    ${rc[0]}
+        IF   '${rc[0]}' == 'FAIL'
             Set To Dictionary   ${status}    result=FAIL
         END
     ELSE IF   '${allow_null}' == 'Y' and '${value}' != $null
@@ -87,7 +88,7 @@ Validate Report file
     @{lines}=   Split To Lines    ${text}   
     ${results}=  Create List
     FOR  ${line}    IN   @{lines}
-        ${line_results}=   Create List
+        ${line_results}=   Validate Line    ${line}    ${format_dict}    ${data_input}
         Append To List   ${results}   ${line_results}
     END
     ${table_data}=   Prepare Export Data   ${results}
@@ -125,7 +126,7 @@ Validate Line
         Validate Min  ${min}  ${value}  ${status}
         Validate Max  ${max}  ${value}  ${status}
         Validate Mandatory  ${mandatory}  ${value}  ${status}
-        Valdidate Allow Null  ${allow_null}  ${value}  ${status}
+        Validate Allow Null  ${allow_null}  ${value}  ${status}
         Validate Pattern  ${pattern}  ${value}  ${status}
         Append To List  ${report}  ${status}
     END
@@ -140,7 +141,7 @@ Prepare Export Data
     FOR  ${record}  IN  @{results}
         ${sig}=  Create List
         FOR  ${item}  IN  @{record}
-            ${fname}=  Get From Dictionary  ${item}  Field
+            ${fname}=  Get From Dictionary  ${item}  field
             Append To List  ${sig}  ${fname}
         END
         ${sig_str}=  Catenate  SEPARATOR=|,   @{sig}
@@ -159,25 +160,25 @@ Prepare Export Data
         ${row_result}=  Set Variable  PASS
         ${col_message}=  Create List
         FOR  ${item}  IN  @{record}
-            ${value}=  Get From Dictionary  ${item}  Value
-            ${mess}=   Get From Dictionary  ${item}  Fail Message
-            ${res}=    Get From Dictionary  ${item}  Result
+            ${value}=  Get From Dictionary  ${item}  value
+            ${mess}=   Get From Dictionary  ${item}  fail_message
+            ${res}=    Get From Dictionary  ${item}  result
             ${cell}=   Create Dictionary    value=${value}    result=${res}
             Append To List  ${row}  ${cell}
             ${row_result}=  Run Keyword If  '${res}' == 'FAIL'
             ...    Set Variable  FAIL
-            ...    ELSE  ${row_result}
+            ...    ELSE  Set Variable  PASS
             Run Keyword If  '${res}' == 'FAIL'  Append To List  ${col_message}  ${mess}
         END
         FOR  ${head}  IN  @{record}
             ${rec_type}=  Get From Dictionary  ${head}  value
             IF  '${rec_type}' == 'D'
-                ${count_fail}=  Run Keyword If  '${res_result}' == 'FAIL'
-                ...    Set Variable  ${count_fail + 1}
-                ...    ELSE  ${count_fail}
+                ${count_fail}=  Run Keyword If  '${row_result}' == 'FAIL'
+                ...    Evaluate  int('${count_fail}') + 1
+                ...    ELSE  Set Variable  ${count_fail}
                 ${count_pass}=  Run Keyword If  '${row_result}' == 'PASS'
-                ...    Set Variable  ${count_pass + 1}
-                ...    ELSE  ${count_pass}
+                ...    Evaluate  int('${count_pass}') + 1
+                ...    ELSE  Set Variable  ${count_pass}
             END
         END
         Append To List  ${row}  ${row_result}
@@ -192,7 +193,7 @@ Prepare Export Data
 
 Export To Excel
     [Arguments]    ${test_result}    ${file_name}
-    Export Excel  ${CURDIR}  ${test_result}  ${file_name}
+    Export Excel  ${test_result}  ${file_name}
     
 
 

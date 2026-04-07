@@ -1,12 +1,13 @@
 import openpyxl
 import warnings
+import os
+from lib.common import base_path
 
 warnings.filterwarnings('ignore', category=UserWarning, module='openpyxl')
 
-def load_excel_input(get_sheet_name, cur_dir, file_name):
-    global file_input
-    file_input = cur_dir + '/../Input/' + file_name
-    print(file_input)
+def load_excel_input(get_sheet_name, file_name):
+    file_input = os.path.normpath(os.path.join(base_path, file_name))
+    # print(file_input)
     excel_file = openpyxl.load_workbook(file_input, data_only = True)
     sheet_name = get_sheet_name # sheet name on excel file
     environment_sheet = excel_file[sheet_name]
