@@ -165,10 +165,14 @@ Prepare Export Data
             ${res}=    Get From Dictionary  ${item}  result
             ${cell}=   Create Dictionary    value=${value}    result=${res}
             Append To List  ${row}  ${cell}
-            ${row_result}=  Run Keyword If  '${res}' == 'FAIL'
-            ...    Set Variable  FAIL
-            ...    ELSE  Set Variable  PASS
-            Run Keyword If  '${res}' == 'FAIL'  Append To List  ${col_message}  ${mess}
+            # ${row_result}=  Run Keyword If  '${res}' == 'FAIL'
+            # ...    Set Variable  FAIL
+            # ...    ELSE  Set Variable  PASS
+            # Run Keyword If  '${res}' == 'FAIL'  Append To List  ${col_message}  ${mess}
+            IF  '${res}' == 'FAIL'
+                ${row_result}=   Set Variable  FAIL
+                Append To List  ${col_message}  ${mess}
+            END
         END
         FOR  ${head}  IN  @{record}
             ${rec_type}=  Get From Dictionary  ${head}  value
