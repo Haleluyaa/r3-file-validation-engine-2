@@ -99,7 +99,7 @@ Validate Line
     ${report}=  Create List
     Run Keyword If  '${line[0]}' == 'H'  Should Match Regexp  ${line}  ^H.*$
     Run Keyword If  '${line[0]}' == 'D'  Should Match Regexp  ${line}  ^D.*$
-    FOR  ${row}  IN  @{data_input}
+    FOR  ${row}  IN  @{data_input}k
         ${section}=  Set Variable  ${row}[Section]
         IF  '${section}' != '${line[0]}'
             Continue For Loop
@@ -165,14 +165,10 @@ Prepare Export Data
             ${res}=    Get From Dictionary  ${item}  result
             ${cell}=   Create Dictionary    value=${value}    result=${res}
             Append To List  ${row}  ${cell}
-            # ${row_result}=  Run Keyword If  '${res}' == 'FAIL'
-            # ...    Set Variable  FAIL
-            # ...    ELSE  Set Variable  PASS
-            # Run Keyword If  '${res}' == 'FAIL'  Append To List  ${col_message}  ${mess}
-            IF  '${res}' == 'FAIL'
-                ${row_result}=   Set Variable  FAIL
-                Append To List  ${col_message}  ${mess}
-            END
+            ${row_result}=  Run Keyword If  '${res}' == 'FAIL'
+            ...    Set Variable  FAIL
+            ...    ELSE  Set Variable  PASS
+            Run Keyword If  '${res}' == 'FAIL'  Append To List  ${col_message}  ${mess}
         END
         FOR  ${head}  IN  @{record}
             ${rec_type}=  Get From Dictionary  ${head}  value

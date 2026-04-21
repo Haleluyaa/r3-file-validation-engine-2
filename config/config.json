@@ -1,5 +1,5 @@
 {
-    "base_path": "/Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine",
+    "base_path": "/Users/thanawitchaisuphapsirikun/Works/SCB/r3-file-validation-engine-gh",
     "execute": [
         "test_job_01"
     ],
@@ -10,7 +10,10 @@
             "sheet_format": "Type",
             "sheet_field": "Field",
             "input_file": "input/validation_report/ALS_LN_NOTICE_20210516.txt",
-            "output_result": "validation_result"
+            "output_result": "validation_result",
+            "eliminator": null,
+            "is_decoding": false,
+            "encoding": "utf-8"
         }
     }
 }
