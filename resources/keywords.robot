@@ -15,10 +15,10 @@ Load Format Types By Excel
 Validate Decimal Point
     [Arguments]    ${decimal_rule}    ${value}    ${pattern}    ${status}
     ${rule}=   Convert To String    ${decimal_rule}
-    Run Keyword If    '${rule}' == 'N/A'    Return From Keyword
-    ${expected}=   Convert To Integer   ${rule}
-    ${match}=   Should Match Regexp    ${value}    ${pattern}
-    ${rc}=    Run Keyword And Ignore Error    Should Not Be Equal As Strings    ${match}    None    msg=Value "${value}" does not have ${expected} decimal places. 
+    IF    '${rule}' == 'N/A' or '${rule}' == '0'
+        RETURN    ${status}
+    END
+    ${rc}    ${_}=    Run Keyword And Ignore Error    Should Match Regexp    ${value}    ${pattern}
     IF    '${rc}' == 'FAIL'
         Set To Dictionary    ${status}    result=FAIL
     END
@@ -27,7 +27,7 @@ Validate Decimal Point
 Validate Mandatory
     [Arguments]    ${mandatory}    ${value}    ${status}
     IF   '${mandatory}' == 'Y' and '${value}' == ''
-        ${rc}=   Run Keyword And Ignore Error   Should Not Be Empty   ${value}
+        ${rc}    ${_}=   Run Keyword And Ignore Error   Should Not Be Empty   ${value}
         IF   '${rc}' == 'FAIL'
             Set To Dictionary   ${status}    result=FAIL
         END
@@ -39,9 +39,8 @@ Validate Mandatory
 Validate Allow Null
     [Arguments]    ${allow_null}    ${value}    ${status}
     IF   '${allow_null}' == 'N' and '${value}' == ''
-        ${rc}=   Run Keyword And Ignore Error   Should Not Be Empty   ${value}
-        Log    ${rc[0]}
-        IF   '${rc[0]}' == 'FAIL'
+        ${rc}    ${_}=   Run Keyword And Ignore Error   Should Not Be Empty   ${value}
+        IF   '${rc}' == 'FAIL'
             Set To Dictionary   ${status}    result=FAIL
         END
     ELSE IF   '${allow_null}' == 'Y' and '${value}' != $null
@@ -54,7 +53,7 @@ Validate Min
     IF   '${min}' != '' and '${value}' != '' and '${min}' != 'N/A' and '${min}' != 'None'
         ${val_num}=   Convert To Number   ${value}
         ${min_num}=   Convert To Number   ${min}
-        ${rc}=   Run Keyword And Ignore Error   Should Be True   ${val_num} > ${min_num}
+        ${rc}    ${_}=   Run Keyword And Ignore Error   Should Be True   ${val_num} > ${min_num}
         IF   '${rc}' == 'FAIL'
             Set To Dictionary   ${status}    result=FAIL
         END
@@ -66,7 +65,7 @@ Validate Max
     IF   '${max}' != '' and '${value}' != '' and '${max}' != 'N/A' and '${max}' != 'None'
         ${val_num}=   Convert To Number   ${value}
         ${max_num}=   Convert To Number   ${max}
-        ${rc}=   Run Keyword And Ignore Error   Should Be True   ${val_num} < ${max_num}
+        ${rc}    ${_}=   Run Keyword And Ignore Error   Should Be True   ${val_num} < ${max_num}
         IF   '${rc}' == 'FAIL'
             Set To Dictionary   ${status}    result=FAIL
         END
@@ -75,7 +74,8 @@ Validate Max
 
 Validate Pattern
     [Arguments]    ${pattern}    ${value}    ${status}
-    ${value}=   Set Variable IF    '${pattern}' != '[\\s*]'    ${value.strip()}   ${value}
+    ${ws_pattern}=    Set Variable    [\\s*]
+    ${value}=         Set Variable If    $pattern != $ws_pattern    ${value.strip()}    ${value}
     ${rc}   ${message}=    Run Keyword And Ignore Error   Should Match Regexp    ${value}    ${pattern}
     IF    '${rc}' == 'FAIL'
         Set To Dictionary    ${status}    result=FAIL
@@ -165,9 +165,9 @@ Prepare Export Data
             ${res}=    Get From Dictionary  ${item}  result
             ${cell}=   Create Dictionary    value=${value}    result=${res}
             Append To List  ${row}  ${cell}
-            ${row_result}=  Run Keyword If  '${res}' == 'FAIL'
-            ...    Set Variable  FAIL
-            ...    ELSE  Set Variable  PASS
+            IF    '${res}' == 'FAIL'
+                ${row_result}=    Set Variable    FAIL
+            END
             Run Keyword If  '${res}' == 'FAIL'  Append To List  ${col_message}  ${mess}
         END
         FOR  ${head}  IN  @{record}
@@ -194,12 +194,53 @@ Prepare Export Data
 Export To Excel
     [Arguments]    ${test_result}    ${file_name}
     Export Excel  ${test_result}  ${file_name}
-    
 
+Normalize Value
+    [Arguments]    ${value}    ${encoding}=utf-8
+    # return early for empty
+    Run Keyword If    '${value}' == ''    RETURN    ${value}
+    # if it's bytes -> decode with encoding (replace errors)
+    ${is_bytes}=    Evaluate    isinstance(${value}, bytes)
+    IF    '${is_bytes}' == 'True'
+        ${value}=    Evaluate    ${value}.decode('${encoding}', 'replace')
+    ELSE
+        # if it contains escaped sequences like \x.. or \u.... un-escape them
+        ${has_esc}=    Evaluate    ('\\\\x' in ${value}) or ('\\\\u' in ${value})
+        IF    '${has_esc}' == 'True'
+            ${value}=    Evaluate    ${value}.encode('utf-8').decode('unicode_escape')
+        END
+    END
+    # remove stray CR/LF escape sequences and trim
+    ${value}=    Replace String    ${value}    \\r    ${EMPTY}
+    ${value}=    Replace String    ${value}    \\n    ${EMPTY}
+    ${value}=    Strip String    ${value}
+    RETURN    ${value}
 
-        
-    
-
-
+Validate extract data following spec sheet
+    [Arguments]    ${extract_data}
+    ${results}=    Create List
+    FOR    ${line_data}    IN    @{extract_data}
+        ${report}=    Create List
+        FOR    ${field}    IN    @{line_data}
+            ${mandatory_flag}=    Set Variable If    ${field.Mandatory}    Y    N
+            ${allow_null_flag}=   Set Variable If    ${field.allow_empty}    Y    N
+            ${fail_field}=        Create List    ${field.name}
+            ${status}=    Create Dictionary
+            ...    field=${field.name}
+            ...    value=${field.value}
+            ...    result=PASS
+            ...    fail_message=${fail_field}
+            Validate Decimal Point    ${field.decimal_point}    ${field.value}    ${field.pattern}    ${status}
+            Validate Min              ${field.min_value}        ${field.value}    ${status}
+            Validate Max              ${field.max_value}        ${field.value}    ${status}
+            Validate Mandatory        ${mandatory_flag}         ${field.value}    ${status}
+            Validate Allow Null       ${allow_null_flag}        ${field.value}    ${status}
+            Validate Pattern          ${field.pattern}          ${field.value}    ${status}
+            Append To List    ${report}    ${status}
+        END
+        Append To List    ${results}    ${report}
+    END
+    ${table_data}=    Prepare Export Data    ${results}
+    Export To Excel    ${table_data}    ${OUTPUT_EXCEL}
 
     
