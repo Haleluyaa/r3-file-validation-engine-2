@@ -1,7 +1,7 @@
 {
     "base_path": "/Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine",
     "execute": [
-        "test_job_01"
+        "test_ALS_0005_01"
     ],
     "Job_configured": {
         "test_job_01": {
@@ -12,6 +12,17 @@
             "input_file": "input/validation_report/ALS_LN_NOTICE_20210516.txt",
             "output_result": "validation_result",
             "eliminator": null,
+            "is_decoding": false,
+            "encoding": "utf-8"
+        },
+        "test_ALS_0005_01": {
+            "input_excel": "input/excel/Layout_Report_Analysis_ALS_0005_Merge_Branch_Loan_letter.xlsx",
+            "sheet_name": "Generated Layout",
+            "sheet_format": "Type",
+            "sheet_field": "Field",
+            "input_file": "input/validation_report/LOAN_LETTER_20260422.TXT",
+            "output_result": "validation_ALS_0005_01_result",
+            "eliminator": ";",
             "is_decoding": false,
             "encoding": "utf-8"
         }

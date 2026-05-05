@@ -143,6 +143,7 @@ def extract_data_by_eliminator(line, spec, **kwargs):
         if entry.is_section:
             value = line[0] if line else ''
         else:
+            print(f"tokens[{i}]: {tokens[i] if i < len(tokens) else ''}")
             value = tokens[i] if i < len(tokens) else ''
         result.append(replace(entry, value=value))
     return result
