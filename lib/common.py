@@ -5,6 +5,7 @@ from datetime import datetime
 from dataclasses import dataclass, replace
 import functools
 import os
+import re
 
 
 def load_config(config_path="config/config.json"):
@@ -94,37 +95,96 @@ def extract_data(file_path, encoding, spec, eliminator=''):
        list of data_extract with value populated
     """
     if eliminator != '' and eliminator != 'None':
+        print("Extract data by eliminator")
         return extract_data_by_eliminator(file_path, encoding, spec, eliminator=eliminator)
         ### first step call readfile_dec wrapper func ###
     else:
         return extract_data_by_position(file_path, encoding, spec)
         ### first step call readfile_dec wrapper func ###
 
+def validate_extract_data(extract_data):
+    """
+    Validate each data_extract field in pure Python and return a list of list of status dicts.
+    Each status dict: {field, value, result ('PASS'|'FAIL'), fail_message (list of reasons), section}
+
+    Args:
+        extract_data: list[list[data_extract]] — output of extract_data()
+    Returns:
+        list[list[dict]]
+    """
+    ws_pattern = '[\\s*]'
+    results = []
+
+    for line_data in extract_data:
+        record = []
+        for field in line_data:
+            fail_reasons = []
+
+            # Validate Decimal Point — skip when decimal_point is 0 (N/A)
+            if field.decimal_point != 0 and field.pattern:
+                if not re.search(field.pattern, field.value):
+                    fail_reasons.append('Decimal Point')
+
+            # Validate Min — value must be > min_value
+            if field.min_value is not None and field.value.strip() != '':
+                try:
+                    if not (float(field.value) > float(field.min_value)):
+                        fail_reasons.append('Min')
+                except (ValueError, TypeError):
+                    pass
+
+            # Validate Max — value must be < max_value
+            if field.max_value is not None and field.value.strip() != '':
+                try:
+                    if not (float(field.value) < float(field.max_value)):
+                        fail_reasons.append('Max')
+                except (ValueError, TypeError):
+                    pass
+
+            # Validate Mandatory — field.Mandatory=True means value must not be empty
+            if field.Mandatory and (field.value is None or field.value == ''):
+                fail_reasons.append('Mandatory')
+
+            # Validate Allow Null — field.allow_empty=False means value must not be empty
+            if not field.allow_empty and (field.value is None or field.value == ''):
+                fail_reasons.append('Allow Null')
+
+            # Validate Pattern — use raw value for whitespace pattern, stripped otherwise
+            if field.pattern:
+                check_value = field.value if field.pattern == ws_pattern else field.value.strip()
+                if not re.search(field.pattern, check_value):
+                    fail_reasons.append('Pattern')
+
+            record.append({
+                'field': field.name,
+                'value': field.value,
+                'result': 'FAIL' if fail_reasons else 'PASS',
+                'fail_message': fail_reasons,
+                'section': field.section,
+            })
+        results.append(record)
+    return results
+
+
 @readfile_dec
 def extract_data_by_position(line, spec, **kwargs):
     """
     Extract values from a fixed-width txt line using the spec (list of data_extract).
-    - is_section=True  : value = first character of the line (to be matched against section field)
-    - is_section=False : value = substring by position (1-based, inclusive end)
+    - Mixed sections (spec has both 'H' and 'D'): filter entries by line[0] matching entry.section
+    - Single section (spec has only 'D' or only 'H'): extract all entries without filtering
     Returns a list of data_extract copies with value populated.
     """
+    sections_in_spec = set(entry.section for entry in spec if entry.section)
+    has_multiple_sections = len(sections_in_spec) > 1
+    current_section = line[0] if line else ''
+
     result = []
     for entry in spec:
-        print(f"current_entry: {entry}")
-        if entry.is_section:
-            # Mark the section identifier field; value is the first char of the line
-            current_section = line[0] if line else ''
-            if entry.section == current_section:
-                start = entry.position[0] - 1   # convert 1-based start to 0-based index
-                end   = entry.position[1]       # inclusive end → Python slice exclusive end needs no -1
-                value = line[start:end] if line else ''
-            else:
-                continue
-        else:
-            # Entry for none section it's just only detail 
-            start = entry.position[0] - 1   # convert 1-based start to 0-based index
-            end   = entry.position[1]       # inclusive end → Python slice exclusive end needs no -1
-            value = line[start:end] if line else ''
+        if has_multiple_sections and entry.is_section and entry.section != current_section:
+            continue
+        start = entry.position[0] - 1   # convert 1-based start to 0-based index
+        end   = entry.position[1]       # inclusive end → Python slice exclusive end needs no -1
+        value = line[start:end] if line else ''
         result.append(replace(entry, value=value))
     return result
 
@@ -143,7 +203,6 @@ def extract_data_by_eliminator(line, spec, **kwargs):
         if entry.is_section:
             value = line[0] if line else ''
         else:
-            print(f"tokens[{i}]: {tokens[i] if i < len(tokens) else ''}")
             value = tokens[i] if i < len(tokens) else ''
         result.append(replace(entry, value=value))
     return result

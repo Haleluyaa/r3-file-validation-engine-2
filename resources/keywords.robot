@@ -21,53 +21,50 @@ Validate Decimal Point
     ${rc}    ${_}=    Run Keyword And Ignore Error    Should Match Regexp    ${value}    ${pattern}
     IF    '${rc}' == 'FAIL'
         Set To Dictionary    ${status}    result=FAIL
+        Append To List    ${status}[fail_message]    Decimal Point
     END
     RETURN    ${status}
 
 Validate Mandatory
     [Arguments]    ${mandatory}    ${value}    ${status}
-    IF   '${mandatory}' == 'Y' and '${value}' == ''
-        ${rc}    ${_}=   Run Keyword And Ignore Error   Should Not Be Empty   ${value}
-        IF   '${rc}' == 'FAIL'
-            Set To Dictionary   ${status}    result=FAIL
+    IF    '${mandatory}' == 'Y'
+        IF    $value is None or $value == ''
+            Set To Dictionary    ${status}    result=FAIL
+            Append To List    ${status}[fail_message]    Mandatory
         END
-    ELSE IF   '${mandatory}' == 'N' and '${value}' != ''
-        Set To Dictionary   ${status}   result=PASS
     END
     RETURN    ${status}
 
 Validate Allow Null
     [Arguments]    ${allow_null}    ${value}    ${status}
-    IF   '${allow_null}' == 'N' and '${value}' == ''
-        ${rc}    ${_}=   Run Keyword And Ignore Error   Should Not Be Empty   ${value}
-        IF   '${rc}' == 'FAIL'
-            Set To Dictionary   ${status}    result=FAIL
-        END
-    ELSE IF   '${allow_null}' == 'Y' and '${value}' != $null
-        Set To Dictionary   ${status}   result=PASS
+    IF   $allow_null == 'N' and ($value is None or $value == '')
+        Set To Dictionary   ${status}    result=FAIL
+        Append To List    ${status}[fail_message]    Allow Null
     END
     RETURN    ${status}
 
 Validate Min
     [Arguments]    ${min}    ${value}    ${status}
-    IF   '${min}' != '' and '${value}' != '' and '${min}' != 'N/A' and '${min}' != 'None'
+    IF   $min is not None and $min != 'N/A' and $value != ''
         ${val_num}=   Convert To Number   ${value}
         ${min_num}=   Convert To Number   ${min}
         ${rc}    ${_}=   Run Keyword And Ignore Error   Should Be True   ${val_num} > ${min_num}
         IF   '${rc}' == 'FAIL'
             Set To Dictionary   ${status}    result=FAIL
+            Append To List    ${status}[fail_message]    Min
         END
     END
     RETURN    ${status}
 
 Validate Max
     [Arguments]    ${max}    ${value}    ${status}
-    IF   '${max}' != '' and '${value}' != '' and '${max}' != 'N/A' and '${max}' != 'None'
+    IF   $max is not None and $max != 'N/A' and $value != ''
         ${val_num}=   Convert To Number   ${value}
         ${max_num}=   Convert To Number   ${max}
         ${rc}    ${_}=   Run Keyword And Ignore Error   Should Be True   ${val_num} < ${max_num}
         IF   '${rc}' == 'FAIL'
             Set To Dictionary   ${status}    result=FAIL
+            Append To List    ${status}[fail_message]    Max
         END
     END
     RETURN    ${status}
@@ -79,6 +76,7 @@ Validate Pattern
     ${rc}   ${message}=    Run Keyword And Ignore Error   Should Match Regexp    ${value}    ${pattern}
     IF    '${rc}' == 'FAIL'
         Set To Dictionary    ${status}    result=FAIL
+        Append To List    ${status}[fail_message]    Pattern
     END
     RETURN    ${status}
     
@@ -118,8 +116,7 @@ Validate Line
         ${type_info}=  Get From Dictionary  ${format_dict}  ${type}
         ${pattern}=  Get From Dictionary  ${type_info}  pattern
         ${pattern}=  Set Variable  ${pattern.strip()}
-        ${fail_message}=  Get From Dictionary  ${type_info}  fail_message
-        ${fail_field}=  Create List  ${field}  ${fail_message}
+        ${fail_field}=  Create List
         ### Validate
         ${status}=  Create Dictionary  field=${field}  value=${value}  result=PASS  fail_message=${fail_field}
         Validate Decimal Point  ${decimal_point}  ${value}  ${pattern}  ${status}
@@ -139,6 +136,10 @@ Prepare Export Data
     ${count_fail}=  Set Variable    0
     ${count_pass}=  Set Variable    0
     FOR  ${record}  IN  @{results}
+        ${rec_len}=    Get Length    ${record}
+        IF    ${rec_len} == 0
+            Continue For Loop
+        END
         ${sig}=  Create List
         FOR  ${item}  IN  @{record}
             ${fname}=  Get From Dictionary  ${item}  field
@@ -160,6 +161,7 @@ Prepare Export Data
         ${row_result}=  Set Variable  PASS
         ${col_message}=  Create List
         FOR  ${item}  IN  @{record}
+            ${fname}=  Get From Dictionary  ${item}  field
             ${value}=  Get From Dictionary  ${item}  value
             ${mess}=   Get From Dictionary  ${item}  fail_message
             ${res}=    Get From Dictionary  ${item}  result
@@ -167,18 +169,18 @@ Prepare Export Data
             Append To List  ${row}  ${cell}
             IF    '${res}' == 'FAIL'
                 ${row_result}=    Set Variable    FAIL
+                ${reasons}=    Catenate    SEPARATOR=, @{mess}
+                ${entry}=    Set Variable    ${fname}: ${reasons}
+                Append To List    ${col_message}    ${entry}
             END
-            Run Keyword If  '${res}' == 'FAIL'  Append To List  ${col_message}  ${mess}
         END
-        FOR  ${head}  IN  @{record}
-            ${rec_type}=  Get From Dictionary  ${head}  value
-            IF  '${rec_type}' == 'D'
-                ${count_fail}=  Run Keyword If  '${row_result}' == 'FAIL'
-                ...    Evaluate  int('${count_fail}') + 1
-                ...    ELSE  Set Variable  ${count_fail}
-                ${count_pass}=  Run Keyword If  '${row_result}' == 'PASS'
-                ...    Evaluate  int('${count_pass}') + 1
-                ...    ELSE  Set Variable  ${count_pass}
+        ${first_item}=    Get From List    ${record}    0
+        ${rec_section}=   Get From Dictionary    ${first_item}    section
+        IF    '${rec_section}' != 'H'
+            IF    '${row_result}' == 'FAIL'
+                ${count_fail}=    Evaluate    int(${count_fail}) + 1
+            ELSE
+                ${count_pass}=    Evaluate    int(${count_pass}) + 1
             END
         END
         Append To List  ${row}  ${row_result}
@@ -218,29 +220,8 @@ Normalize Value
 
 Validate extract data following spec sheet
     [Arguments]    ${extract_data}
-    ${results}=    Create List
-    FOR    ${line_data}    IN    @{extract_data}
-        ${report}=    Create List
-        FOR    ${field}    IN    @{line_data}
-            ${mandatory_flag}=    Set Variable If    ${field.Mandatory}    Y    N
-            ${allow_null_flag}=   Set Variable If    ${field.allow_empty}    Y    N
-            ${fail_field}=        Create List    ${field.name}
-            ${status}=    Create Dictionary
-            ...    field=${field.name}
-            ...    value=${field.value}
-            ...    result=PASS
-            ...    fail_message=${fail_field}
-            Validate Decimal Point    ${field.decimal_point}    ${field.value}    ${field.pattern}    ${status}
-            Validate Min              ${field.min_value}        ${field.value}    ${status}
-            Validate Max              ${field.max_value}        ${field.value}    ${status}
-            Validate Mandatory        ${mandatory_flag}         ${field.value}    ${status}
-            Validate Allow Null       ${allow_null_flag}        ${field.value}    ${status}
-            Validate Pattern          ${field.pattern}          ${field.value}    ${status}
-            Append To List    ${report}    ${status}
-        END
-        Append To List    ${results}    ${report}
-    END
-    ${table_data}=    Prepare Export Data    ${results}
+    ${results}=     Common.validate_extract_data    ${extract_data}
+    ${table_data}=  ExportExcel.prepare_table       ${results}
     Export To Excel    ${table_data}    ${OUTPUT_EXCEL}
 
     
