@@ -47,6 +47,7 @@ class data_extract:
     value: str
     is_decoding: bool
     encoding: str
+    disable: bool
 
 def readfile_dec(func):
     """Decorator that reads a file and processes each line with the decorated function.
@@ -82,7 +83,6 @@ def readfile_dec(func):
                     data.append(record)
         return data
     return wrapper
-
 
 def extract_data(file_path, encoding, spec, eliminator=''):
     """Dispatch to the correct extractor based on whether an eliminator is provided.
@@ -165,7 +165,6 @@ def validate_extract_data(extract_data):
         results.append(record)
     return results
 
-
 @readfile_dec
 def extract_data_by_position(line, spec, **kwargs):
     """
@@ -198,11 +197,10 @@ def extract_data_by_eliminator(line, spec, **kwargs):
     """
     eliminator = kwargs.get('eliminator', '')
     tokens = line.split(eliminator)
+    print(f"tokens : {tokens}")
+    print(f"len of spec : {len(spec)}")
+    spec_clearify = [item for item in spec if not item.disable]
     result = []
-    for i, entry in enumerate(spec):
-        if entry.is_section:
-            value = line[0] if line else ''
-        else:
-            value = tokens[i] if i < len(tokens) else ''
-        result.append(replace(entry, value=value))
+    for i, entry in enumerate(spec_clearify):
+        result.append(replace(entry, value=tokens[i]))
     return result

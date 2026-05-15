@@ -19,9 +19,11 @@ def load_excel_input(get_sheet_name, file_name):
         'Allow Null': 'N',
         'Duplicates': None,
         'Data Dependencies': None,
-        'Data Consistency': None\},...] 
+        'Data Consistency': None,\},...] 
     """
+    # print(f"base_path: {base_path}")
     file_input = os.path.normpath(os.path.join(base_path, file_name))
+    # print(f"file_input: {file_input}")
     excel_file = openpyxl.load_workbook(file_input, data_only = True)
     sheet_name = get_sheet_name # sheet name on excel file
     environment_sheet = excel_file[sheet_name]
@@ -42,6 +44,7 @@ def build_data_structure(sheet_name, file_name):
     Create init data structure following dataClass of data_extract using excel file and 
     job_config from config.json. then return list of data(entry) form.
     """
+    # print(f"filename : {file_name}")
     spec_data = load_excel_input(sheet_name, file_name)
     type_data = load_excel_input("Type", file_name)
     result = []
@@ -78,7 +81,8 @@ def build_data_structure(sheet_name, file_name):
             pattern=str(pattern_mapping.get(row['Type'], '')) if pattern_mapping.get(row['Type']) is not None else '',
             value='',
             is_decoding=bool(is_decoding),
-            encoding=encoding
+            encoding=encoding,
+            disable = True if row['Field'].lower() == "filler" and row['Type'].lower() == 'delimiter' else False
         )
         result.append(entry)
     return result

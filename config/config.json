@@ -1,7 +1,7 @@
 {
     "base_path": "/Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine",
     "execute": [
-        "test_ALS_0005_01"
+        "test_ALS_0013_02"
     ],
     "Job_configured": {
         "test_job_01": {
@@ -22,7 +22,62 @@
             "sheet_field": "Field",
             "input_file": "input/validation_report/LOAN_LETTER_20260422.TXT",
             "output_result": "validation_ALS_0005_01_result",
-            "eliminator": ";",
+            "eliminator": null,
+            "is_decoding": false,
+            "encoding": "utf-8"
+        },
+        "test_ALS_0006_severdata": {
+            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0006_Merge_Branch_Loan_ZIP.xlsx",
+            "sheet_name": "Generated Layout",
+            "sheet_format": "Type",
+            "sheet_field": "Field",
+            "input_file": "input/validation_report/ALS_0006/SEVERDATA/LOAN_ZIP_20260423.TXT",
+            "output_result": "validation_ALS_0006_severdata_result",
+            "eliminator": null,
+            "is_decoding": false,
+            "encoding": "utf-8"
+        },
+        "test_ALS_0006_userdata": {
+            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0006_Merge_Branch_Loan_ZIP.xlsx",
+            "sheet_name": "Generated Layout",
+            "sheet_format": "Type",
+            "sheet_field": "Field",
+            "input_file": "input/validation_report/ALS_0006/USERDATA/LOAN_ZIP_20260423.txt",
+            "output_result": "validation_ALS_0006_userdata_result",
+            "eliminator": null,
+            "is_decoding": false,
+            "encoding": "utf-8"
+        },
+        "test_ALS_0007": {
+            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0007_Merge_Branch_Loan_letter_User.xlsx",
+            "sheet_name": "Generated Layout",
+            "sheet_format": "Type",
+            "sheet_field": "Field",
+            "input_file": "input/validation_report/ALS_0007/LOAN_LETTER_USER_20260423.txt",
+            "output_result": "validation_ALS_0006_userdata_result",
+            "eliminator": null,
+            "is_decoding": false,
+            "encoding": "utf-8"
+        },
+        "test_ALS_0013_01": {
+            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
+            "sheet_name": "Generated Layout",
+            "sheet_format": "Type",
+            "sheet_field": "Field",
+            "input_file": "input/validation_report/ALS_0013/CUSALS_C_20260427.txt",
+            "output_result": "validation_ALS_0013_01_result",
+            "eliminator": "|",
+            "is_decoding": false,
+            "encoding": "utf-8"
+        },
+        "test_ALS_0013_02": {
+            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
+            "sheet_name": "Generated Layout",
+            "sheet_format": "Type",
+            "sheet_field": "Field",
+            "input_file": "input/validation_report/ALS_0013/CusALS_c.txt",
+            "output_result": "validation_ALS_0013_02_result",
+            "eliminator": "|",
             "is_decoding": false,
             "encoding": "utf-8"
         }

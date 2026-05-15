@@ -1,7 +1,10 @@
+*.cpython-39.pyc
 *.pyc
 *.pyo
 *.DS_Store
 venv/
-lib/__pycache__/
-report/
-output/
+lib/__pycache__/*
+report/*
+output/*
+input/excel/*
+input/validation_report/*
