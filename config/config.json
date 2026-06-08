@@ -1,7 +1,20 @@
 {
     "base_path": "/Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine",
     "execute": [
-        "test_ALS_0005_01"
+        "test_ALS_0005_01",
+        "test_ALS_0007",
+        "test_ALS_0013_01",
+        "test_ALS_0013_02",
+        "test_ALS_0014_01",
+        "test_ALS_0014_02",
+        "test_ALS_0018",
+        "test_ALS_0041_01",
+        "test_ALS_0041_02",
+        "test_ALS_0063_ETER",
+        ""
+        
+
+
     ],
     "Job_configured": {
         "test_job_01": {
@@ -115,7 +128,7 @@
             "encoding": "iso8859-11"
         },
         "test_ALS_0041_01": {
-            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
+            "input_excel": "/input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0041_UserEmailResultOut.xlsx",
             "sheet_name": "Generated Layout",
             "sheet_format": "Type",
             "sheet_field": "Field",
@@ -126,7 +139,7 @@
             "encoding": "iso8859-11"
         },
         "test_ALS_0041_02": {
-            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
+            "input_excel": "/input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0041_UserEmailResultOut.xlsx",
             "sheet_name": "Generated Layout",
             "sheet_format": "Type",
             "sheet_field": "Field",
@@ -137,7 +150,7 @@
             "encoding": "iso8859-11"
         },
         "test_ALS_0063_ETER": {
-            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
+            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0063_EterHpAccountInfoOut.xlsx",
             "sheet_name": "Generated Layout",
             "sheet_format": "Type",
             "sheet_field": "Field",
@@ -148,7 +161,7 @@
             "encoding": "iso8859-11"
         },
         "test_ALS_0063_VAT-Mainframe": {
-            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
+            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0063_EterHpAccountInfoOut.xlsx",
             "sheet_name": "Generated Layout",
             "sheet_format": "Type",
             "sheet_field": "Field",
@@ -159,18 +172,18 @@
             "encoding": "iso8859-11"
         },
         "test_ALS_0068": {
-            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
+            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0068_TrbpPdcOut.xlsx",
             "sheet_name": "Generated Layout",
             "sheet_format": "Type",
             "sheet_field": "Field",
-            "input_file": "input/validation_report/ALS_0063/BILLPAY_PDC_300426.txt",
+            "input_file": "input/validation_report/ALS_0068/BILLPAY_PDC_300426.txt",
             "output_result": "test_ALS_0068_result",
             "eliminator": "|",
             "is_decoding": false,
             "encoding": "iso8859-11"
         },
         "test_ALS_0069": {
-            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
+            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0069_TrbpScisOtherBankOut.xlsx",
             "sheet_name": "Generated Layout",
             "sheet_format": "Type",
             "sheet_field": "Field",
@@ -181,7 +194,7 @@
             "encoding": "iso8859-11"
         },
         "test_ALS_0070": {
-            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
+            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0070_TrbpScisSuspendOut.xlsx",
             "sheet_name": "Generated Layout",
             "sheet_format": "Type",
             "sheet_field": "Field",
@@ -192,7 +205,73 @@
             "encoding": "iso8859-11"
         },
         "test_ALS_0071": {
-            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
+            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0071_TrbpRPSOut.xlsx",
+            "sheet_name": "Generated Layout",
+            "sheet_format": "Type",
+            "sheet_field": "Field",
+            "input_file": "input/validation_report/ALS_0071/BILLPAY_NONSCB_050526.txt",
+            "output_result": "test_ALS_0071_result",
+            "eliminator": "|",
+            "is_decoding": false,
+            "encoding": "iso8859-11"
+        },
+        "test_ALS_0072": {
+            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0071_TrbpRPSOut.xlsx",
+            "sheet_name": "Generated Layout",
+            "sheet_format": "Type",
+            "sheet_field": "Field",
+            "input_file": "input/validation_report/ALS_0071/BILLPAY_NONSCB_050526.txt",
+            "output_result": "test_ALS_0071_result",
+            "eliminator": "|",
+            "is_decoding": false,
+            "encoding": "iso8859-11"
+        },
+        "test_ALS_0073": {
+            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0071_TrbpRPSOut.xlsx",
+            "sheet_name": "Generated Layout",
+            "sheet_format": "Type",
+            "sheet_field": "Field",
+            "input_file": "input/validation_report/ALS_0071/BILLPAY_NONSCB_050526.txt",
+            "output_result": "test_ALS_0071_result",
+            "eliminator": "|",
+            "is_decoding": false,
+            "encoding": "iso8859-11"
+        },
+        "test_ALS_0074": {
+            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0071_TrbpRPSOut.xlsx",
+            "sheet_name": "Generated Layout",
+            "sheet_format": "Type",
+            "sheet_field": "Field",
+            "input_file": "input/validation_report/ALS_0071/BILLPAY_NONSCB_050526.txt",
+            "output_result": "test_ALS_0071_result",
+            "eliminator": "|",
+            "is_decoding": false,
+            "encoding": "iso8859-11"
+        },
+        "test_ALS_0075": {
+            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0071_TrbpRPSOut.xlsx",
+            "sheet_name": "Generated Layout",
+            "sheet_format": "Type",
+            "sheet_field": "Field",
+            "input_file": "input/validation_report/ALS_0071/BILLPAY_NONSCB_050526.txt",
+            "output_result": "test_ALS_0071_result",
+            "eliminator": "|",
+            "is_decoding": false,
+            "encoding": "iso8859-11"
+        },
+        "test_ALS_0076": {
+            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0071_TrbpRPSOut.xlsx",
+            "sheet_name": "Generated Layout",
+            "sheet_format": "Type",
+            "sheet_field": "Field",
+            "input_file": "input/validation_report/ALS_0071/BILLPAY_NONSCB_050526.txt",
+            "output_result": "test_ALS_0071_result",
+            "eliminator": "|",
+            "is_decoding": false,
+            "encoding": "iso8859-11"
+        },
+        "test_ALS_0077": {
+            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0071_TrbpRPSOut.xlsx",
             "sheet_name": "Generated Layout",
             "sheet_format": "Type",
             "sheet_field": "Field",
