@@ -152,7 +152,7 @@ def validate_extract_data(extract_data):
             # Validate Pattern — use raw value for whitespace pattern, stripped otherwise
             if field.pattern:
                 print(f"field value : {field.value}")
-                if field.value in (' ', None):
+                if is_empty_or_whitespace(field.value) :
                     if field.Mandatory and not field.allow_empty:
                         fail_reasons.append("Mandatory (Cannot be empty or None)")
                 else:
@@ -209,3 +209,9 @@ def extract_data_by_eliminator(line, spec, **kwargs):
     for i, entry in enumerate(spec_clearify):
         result.append(replace(entry, value=tokens[i]))
     return result
+
+def is_empty_or_whitespace(text:str):
+    if not text or not text.strip() or text == None:
+        return True
+    return False
+

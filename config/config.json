@@ -1,20 +1,7 @@
 {
     "base_path": "/Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine",
     "execute": [
-        "test_ALS_0005_01",
-        "test_ALS_0007",
-        "test_ALS_0013_01",
-        "test_ALS_0013_02",
-        "test_ALS_0014_01",
-        "test_ALS_0014_02",
-        "test_ALS_0018",
-        "test_ALS_0041_01",
-        "test_ALS_0041_02",
-        "test_ALS_0063_ETER",
-        ""
-        
-
-
+        "Dump_Analysis_AMBHRT00_10"
     ],
     "Job_configured": {
         "test_job_01": {
@@ -27,6 +14,17 @@
             "eliminator": null,
             "is_decoding": false,
             "encoding": "utf-8"
+        },
+        "Dump_Analysis_AMBHRT00_10": {
+            "input_excel": "input/excel/Dump/Layout_Dump_Analysis_AMPST00_L10.xlsx",
+            "sheet_name": "Generated Layout",
+            "sheet_format": "Type",
+            "sheet_field": "Field",
+            "input_file": "input/validation_report/Data_Dump_ file_Petch_Pond/AMBHRT00_10/AM_AMBHRT00_L10_D260518.dat",
+            "output_result": "Dump_Analysis_AMBHRT00_10_AM_AMBHRT00_L10_D260518",
+            "eliminator": null,
+            "is_decoding": false,
+            "encoding": "TIS-620"
         },
         "test_ALS_0005_01": {
             "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0005_Merge_Branch_Loan_letter.xlsx",
@@ -77,7 +75,7 @@
             "sheet_name": "Generated Layout",
             "sheet_format": "Type",
             "sheet_field": "Field",
-            "input_file": "input/validation_report/ALS_0013/CUSALS_C_20260427.txt",
+            "input_file": "input/validation_report/outbound/ALS_0013/CUSALS_C_20260427.txt",
             "output_result": "validation_ALS_0013_01_result",
             "eliminator": "|",
             "is_decoding": false,
