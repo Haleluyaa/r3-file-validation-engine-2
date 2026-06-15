@@ -1,7 +1,7 @@
 {
     "base_path": "/Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine",
     "execute": [
-        "Dump_Analysis_AMBHRT00_10"
+        "test_SCB_UPDRATE_PLAN_ID_OUT_02"
     ],
     "Job_configured": {
         "test_job_01": {
