@@ -151,9 +151,14 @@ def validate_extract_data(extract_data):
 
             # Validate Pattern — use raw value for whitespace pattern, stripped otherwise
             if field.pattern:
-                check_value = field.value if field.pattern == ws_pattern else field.value.strip()
-                if not re.search(field.pattern, check_value):
-                    fail_reasons.append('Pattern')
+                print(f"field value : {field.value}")
+                if is_empty_or_whitespace(field.value) :
+                    if field.Mandatory and not field.allow_empty:
+                        fail_reasons.append("Mandatory (Cannot be empty or None)")
+                else:
+                    check_value = field.value if field.pattern == ws_pattern else field.value.strip()
+                    if not re.search(field.pattern, check_value):
+                        fail_reasons.append(f"Pattern is missing : {field.pattern}")
 
             record.append({
                 'field': field.name,
@@ -204,3 +209,9 @@ def extract_data_by_eliminator(line, spec, **kwargs):
     for i, entry in enumerate(spec_clearify):
         result.append(replace(entry, value=tokens[i]))
     return result
+
+def is_empty_or_whitespace(text:str):
+    if not text or not text.strip() or text == None:
+        return True
+    return False
+
