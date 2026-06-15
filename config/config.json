@@ -15,6 +15,17 @@
             "is_decoding": false,
             "encoding": "utf-8"
         },
+        "Layout_Report_Analysis_ALS_0007_Merge_Branch_Loan_letter_User_LOAN_LETTER_USER_Deposit_merge_br": {
+            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0007_Merge_Branch_Loan_letter_User.xlsx",
+            "sheet_name": "Generated Layout",
+            "sheet_format": "Type",
+            "sheet_field": "Field",
+            "input_file": "input/validation_report/outbound/ALS_0007/LOAN_LETTER_USER_20260423.txt",
+            "output_result": "Layout_Report_Analysis_ALS_0007_Merge_Branch_Loan_letter_User_LOAN_LETTER_USER_Deposit_merge_br",
+            "eliminator": ";",
+            "is_decoding": false,
+            "encoding": "utf-8"
+        },
         "Dump_Analysis_AMBHRT00_10": {
             "input_excel": "input/excel/Dump/Layout_Dump_Analysis_AMPST00_L10.xlsx",
             "sheet_name": "Generated Layout",
