@@ -2,6 +2,7 @@ import subprocess
 import sys
 import os
 import lib.common as common
+import time
 
 def main():
     """
@@ -27,8 +28,7 @@ def main():
         print(f"======================================\n")
     
         job_config = jobs_configured.get(job)
-        # print(f"job_config: {job_config}")
-
+       
         if not job_config:
             print(f"Warning: Configuration for {job} not found. Skipping...")
             continue
@@ -68,4 +68,14 @@ def main():
         subprocess.run(cmd)
 
 if __name__ == "__main__":
+    start_time = time.time()
     main()
+    end_time = time.time()
+
+    elapsed_seconds = end_time - start_time
+    elapsed_minutes = elapsed_seconds / 60
+
+    print(f"ใช้เวลา: {elapsed_seconds:.2f} วินาที")
+    print(f"ใช้เวลา: {elapsed_minutes:.2f} นาที")
+
+
