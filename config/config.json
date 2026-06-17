@@ -359,115 +359,192 @@
                 "is_decoding": false,
                 "encoding": "iso8859-11"
             },
-            "test_ALS_0225_01": {
-                "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
+            "Layout_Report_Analysis_ALS_0130_RBGLoanLet1NormalOut_V1_6_PER_LET1_DDMMYY_LNLET": {
+                "input_excel": "input/excel/Layout_Report_Analysis_ALS_0130_RBGLoanLet1NormalOut_V1.6_PER_LET1_DDMMYY_LNLET.xlsx",
+                "sheet_name": "Generated Layout",
+                "sheet_format": "Type",
+                "sheet_field": "Field",
+                "input_file": "input/validation_report/ALS_0130/PER_LET1_050526.TXT",
+                "output_result": "Layout_Report_Analysis_ALS_0130_RBGLoanLet1NormalOut_V1_6_PER_LET1_DDMMYY_LNLET",
+                "eliminator": null,
+                "is_decoding": false,
+                "encoding": "iso8859-11"
+            },
+            "Layout_Report_Analysis_ALS_0131_RBGLoanLet2NormalOut_V1_3_PER_LET2_DDMMYY_LNLET": {
+                "input_excel": "input/excel/Layout_Report_Analysis_ALS_0131_RBGLoanLet2NormalOut_V1.3_PER_LET2_DDMMYY_LNLET.xlsx",
+                "sheet_name": "Generated Layout",
+                "sheet_format": "Type",
+                "sheet_field": "Field",
+                "input_file": "input/validation_report/ALS_0131/PER_LET2_110526.TXT",
+                "output_result": "Layout_Report_Analysis_ALS_0131_RBGLoanLet2NormalOut_V1_3_PER_LET2_DDMMYY_LNLET",
+                "eliminator": null,
+                "is_decoding": false,
+                "encoding": "iso8859-11"
+            },
+            "Layout_Report_Analysis_ALS_0132_RBGLoanLet3NormalOut_V1_4_PER_LET3_DDMMYY_LNLET": {
+                "input_excel": "input/excel/Layout_Report_Analysis_ALS_0132_RBGLoanLet3NormalOut_V1.4_PER_LET3_DDMMYY_LNLET.xlsx",
+                "sheet_name": "Generated Layout",
+                "sheet_format": "Type",
+                "sheet_field": "Field",
+                "input_file": "input/validation_report/ALS_0132/PER_LET3_160626.TXT",
+                "output_result": "Layout_Report_Analysis_ALS_0132_RBGLoanLet3NormalOut_V1_4_PER_LET3_DDMMYY_LNLET",
+                "eliminator": null,
+                "is_decoding": false,
+                "encoding": "iso8859-11"
+            },
+            "Layout_Report_Analysis_ALS_0133_RBGLoanLet1TdrOut_V1_4_PER_TLT1_DDMMYY_LNLET": {
+                "input_excel": "input/excel/Layout_Report_Analysis_ALS_0133_RBGLoanLet1TdrOut_V1.4_PER_TLT1_DDMMYY_LNLET.xlsx",
+                "sheet_name": "Generated Layout",
+                "sheet_format": "Type",
+                "sheet_field": "Field",
+                "input_file": "input/validation_report/ALS_0133/PER_TLT1_150526.TXT",
+                "output_result": "Layout_Report_Analysis_ALS_0133_RBGLoanLet1TdrOut_V1_4_PER_TLT1_DDMMYY_LNLET",
+                "eliminator": null,
+                "is_decoding": false,
+                "encoding": "iso8859-11"
+            },
+            "Layout_Report_Analysis_ALS_0134_RBGLoanLet2TdrOut_V1_2_PER_TLT2_DDMMYY_LNLET": {
+                "input_excel": "input/excel/Layout_Report_Analysis_ALS_0134_RBGLoanLet2TdrOut_V1.2_PER_TLT2_DDMMYY_LNLET.xlsx",
+                "sheet_name": "Generated Layout",
+                "sheet_format": "Type",
+                "sheet_field": "Field",
+                "input_file": "input/validation_report/ALS_0134/PER_TLT2_070926.txt",
+                "output_result": "Layout_Report_Analysis_ALS_0134_RBGLoanLet2TdrOut_V1_2_PER_TLT2_DDMMYY_LNLET",
+                "eliminator": null,
+                "is_decoding": false,
+                "encoding": "iso8859-11"
+            },
+            "Layout_Report_Analysis_ALS_0137_BBGLoanLet1NormalOut_V1_4_SME_LET1_DDMMYY_LNLET": {
+                "input_excel": "input/excel/Layout_Report_Analysis_ALS_0137_BBGLoanLet1NormalOut_V1.4_SME_LET1_DDMMYY_LNLET.xlsx",
+                "sheet_name": "Generated Layout",
+                "sheet_format": "Type",
+                "sheet_field": "Field",
+                "input_file": "input/validation_report/ALS_0137/SME_LET1_050526.TXT",
+                "output_result": "Layout_Report_Analysis_ALS_0137_BBGLoanLet1NormalOut_V1_4_SME_LET1_DDMMYY_LNLET",
+                "eliminator": null,
+                "is_decoding": false,
+                "encoding": "iso8859-11"
+            },
+            "Layout_Report_Analysis_ALS_0192_InsPaidOut10_AMISPddmmyy_ALS": {
+                "input_excel": "input/excel/Layout_Report_Analysis_ALS_0192_InsPaidOut10_AMISPddmmyy_ALS.xlsx",
+                "sheet_name": "Generated Layout",
+                "sheet_format": "Type",
+                "sheet_field": "Field",
+                "input_file": "input/validation_report/ALS_0192/AMISP20260507.TXT",
+                "output_result": "Layout_Report_Analysis_ALS_0192_InsPaidOut10_AMISPddmmyy_ALS",
+                "eliminator": null,
+                "is_decoding": false,
+                "encoding": "utf-8"
+            },
+            "Layout_Report_Analysis_ALS_0219_EdwReasonIn_EDW_ALS_TH_REC_Yyyyymmdd_ALS": {
+                "input_excel": "input/excel/Layout_Report_Analysis_ALS_0219_EdwReasonIn_EDW_ALS_OTH_REC_Yyyyymmdd_ALS.xlsx",
+                "sheet_name": "Generated Layout",
+                "sheet_format": "Type",
+                "sheet_field": "Field",
+                "input_file": "input/validation_report/ALS_0219/EDW_ALS_OTH_REC_Y20260402.DAT",
+                "output_result": "Layout_Report_Analysis_ALS_0219_EdwReasonIn_EDW_ALS_OTH_REC_Yyyyymmdd_ALS",
+                "eliminator": null,
+                "is_decoding": false,
+                "encoding": "utf-8"
+            },
+            "Layout_Report_Analysis_ALS_0225_SalePortChgBrOut_V1_6_REJECT_CHGBRANCH_LOAN_RESULT": {
+                "input_excel": "input/excel/Layout_Report_Analysis_ALS_0225_SalePortChgBrOut_V1.6_REJECT_CHGBRANCH_LOAN_RESULT.xlsx",
                 "sheet_name": "Generated Layout",
                 "sheet_format": "Type",
                 "sheet_field": "Field",
                 "input_file": "input/validation_report/ALS_0225/REJECT_CHGBRANCH_LOAN_20260409.TXT",
-                "output_result": "test_ALS_0225_01_result",
-                "eliminator": "|",
+                "output_result": "Layout_Report_Analysis_ALS_0225_SalePortChgBrOut_V1_6_REJECT_CHGBRANCH_LOAN_RESULT",
+                "eliminator": null,
                 "is_decoding": false,
-                "encoding": "iso8859-11"
+                "encoding": "utf-8"
             },
-            "test_ALS_0225_02": {
-                "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
+            "Layout_Report_Analysis_ALS_0225_SalePortChgBrOut_V1_6_SUCCESS_CHGBRANCH_LOAN_RESULT": {
+                "input_excel": "input/excel/Layout_Report_Analysis_ALS_0225_SalePortChgBrOut_V1.6_SUCCESS_CHGBRANCH_LOAN_RESULT.xlsx",
                 "sheet_name": "Generated Layout",
                 "sheet_format": "Type",
                 "sheet_field": "Field",
                 "input_file": "input/validation_report/ALS_0225/SUCCESS_CHGBRANCH_LOAN_20260409.TXT",
-                "output_result": "test_ALS_0225_02_result",
-                "eliminator": "|",
+                "output_result": "Layout_Report_Analysis_ALS_0225_SalePortChgBrOut_V1_6_SUCCESS_CHGBRANCH_LOAN_RESULT",
+                "eliminator": null,
                 "is_decoding": false,
-                "encoding": "iso8859-11"
+                "encoding": "utf-8"
             },
-            "test_ALS_0234_01": {
-                "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
+            "Layout_Report_Analysis_ALS_0234_TrbpSpErrOut_SPCOUNT_ERR_ERROR": {
+                "input_excel": "input/excel/Layout_Report_Analysis_ALS_0234_TrbpSpErrOut_SPCOUNT_ERR_ERROR.xlsx",
                 "sheet_name": "Generated Layout",
                 "sheet_format": "Type",
                 "sheet_field": "Field",
-                "input_file": "input/validation_report/ALS_0234/SPCOUNT_ERR_20260429.TXT",
-                "output_result": "test_ALS_0225_02_result",
-                "eliminator": "|",
+                "input_file": "input/validation_report/ALS_234/SPCOUNT_ERR_20260429.TXT",
+                "output_result": "Layout_Report_Analysis_ALS_0234_TrbpSpErrOut_SPCOUNT_ERR_ERROR",
+                "eliminator": null,
                 "is_decoding": false,
-                "encoding": "iso8859-11"
+                "encoding": "utf-8"
             },
-            "test_ALS_0234_02": {
-                "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
+            "Layout_Report_Analysis_ALS_0234_TrbpSpErrOut_SPPAYSTA_ERR_ERROR": {
+                "input_excel": "input/excel/Layout_Report_Analysis_ALS_0234_TrbpSpErrOut_SPPAYSTA_ERR_ERROR.xlsx",
                 "sheet_name": "Generated Layout",
                 "sheet_format": "Type",
                 "sheet_field": "Field",
-                "input_file": "input/validation_report/ALS_0234/SPPAYSTA_ERR_20260429.TXT",
-                "output_result": "test_ALS_0225_02_result",
-                "eliminator": "|",
+                "input_file": "input/validation_report/ALS_234/SPPAYSTA_ERR_20260429.TXT",
+                "output_result": "Layout_Report_Analysis_ALS_0234_TrbpSpErrOut_SPPAYSTA_ERR_ERROR",
+                "eliminator": null,
                 "is_decoding": false,
                 "encoding": "iso8859-11"
             },
-            "test_ALS_0234_03": {
-                "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
+            "Layout_Report_Analysis_ALS_0234_TrbpSpErrOut_SPPAYSTA_ERR_VERIFY_REPORT": {
+                "input_excel": "input/excel/Layout_Report_Analysis_ALS_0234_TrbpSpErrOut_SPPAYSTA_ERR_VERIFY_REPORT.xlsx",
                 "sheet_name": "Generated Layout",
                 "sheet_format": "Type",
                 "sheet_field": "Field",
-                "input_file": "input/validation_report/ALS_0234/SPPAYSTA_ERR_VERIFY_20260429.TXT",
-                "output_result": "test_ALS_0225_03_result",
-                "eliminator": "|",
+                "input_file": "input/validation_report/ALS_234/SPPAYSTA_ERR_VERIFY_20260429.TXT",
+                "output_result": "Layout_Report_Analysis_ALS_0234_TrbpSpErrOut_SPPAYSTA_ERR_VERIFY_REPORT",
+                "eliminator": null,
                 "is_decoding": false,
                 "encoding": "iso8859-11"
             },
-            "test_ALS_0234_04": {
-                "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
+            "Layout_Report_Analysis_ALS_0234_TrbpSpErrOut_SPTESCO_ERR_ERROR": {
+                "input_excel": "input/excel/Layout_Report_Analysis_ALS_0234_TrbpSpErrOut_SPTESCO_ERR_ERROR.xlsx",
                 "sheet_name": "Generated Layout",
                 "sheet_format": "Type",
                 "sheet_field": "Field",
-                "input_file": "input/validation_report/ALS_0234/SPTESCO_ERR_20260429.TXT",
-                "output_result": "test_ALS_0225_04_result",
-                "eliminator": "|",
+                "input_file": "input/validation_report/ALS_234/SPTESCO_ERR_20260429.TXT",
+                "output_result": "Layout_Report_Analysis_ALS_0234_TrbpSpErrOut_SPTESCO_ERR_ERROR",
+                "eliminator": null,
                 "is_decoding": false,
-                "encoding": "iso8859-11"
+                "encoding": "utf-8"
             },
-            "test_ALS_0254": {
-                "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
+            "Layout_Report_Analysis_ALS_0254_TrbpGnBillPayOut_BILLPAY_HPSCB_ddmmyy": {
+                "input_excel": "input/excel/Layout_Report_Analysis_ALS_0254_TrbpGnBillPayOut_BILLPAY_HPSCB_ddmmyy.xlsx",
                 "sheet_name": "Generated Layout",
                 "sheet_format": "Type",
                 "sheet_field": "Field",
-                "input_file": "input/validation_report/ALS_0254/BILLPAY_HPSCB_230426.txt",
-                "output_result": "test_ALS_0225_04_result",
-                "eliminator": "|",
+                "input_file": "input/validation_report/ALS_0254/BILLPAY_HPSCB_230426.TXT",
+                "output_result": "Layout_Report_Analysis_ALS_0254_TrbpGnBillPayOut_BILLPAY_HPSCB_ddmmyy",
+                "eliminator": null,
                 "is_decoding": false,
-                "encoding": "iso8859-11"
+                "encoding": "utf-8"
             },
-            "test_ALS_0302": {
-                "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
+            "Layout_Report_Analysis_ALS_0302_SalePortAutocloseOut_NEWALS_REJECT_AUTOCLOSE_LOAN_RESULT": {
+                "input_excel": "input/excel/Layout_Report_Analysis_ALS_0302_SalePortAutocloseOut_NEWALS_REJECT_AUTOCLOSE_LOAN_RESULT.xlsx",
                 "sheet_name": "Generated Layout",
                 "sheet_format": "Type",
                 "sheet_field": "Field",
-                "input_file": "input/validation_report/ALS_0254/NEWALS_REJECT_AUTOCLOSE_LOAN_20260422.TXT",
-                "output_result": "test_ALS_0302_result",
-                "eliminator": "|",
+                "input_file": "input/validation_report/ALS_0302/NEWALS_REJECT_AUTOCLOSE_LOAN_20260422.TXT",
+                "output_result": "Layout_Report_Analysis_ALS_0302_SalePortAutocloseOut_NEWALS_REJECT_AUTOCLOSE_LOAN_RESULT",
+                "eliminator": null,
                 "is_decoding": false,
-                "encoding": "iso8859-11"
+                "encoding": "utf-8"
             },
-            "test_ALS_0305": {
-                "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
-                "sheet_name": "Generated Layout",
-                "sheet_format": "Type",
-                "sheet_field": "Field",
-                "input_file": "input/validation_report/ALS_0305/PAYMENT_CHGBRANCH_LOAN_20260507.TXT",
-                "output_result": "test_ALS_0302_result",
-                "eliminator": "|",
-                "is_decoding": false,
-                "encoding": "iso8859-11"
-            },
-            "test_ALS_0311": {
-                "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
+            "Layout_Report_Analysis_ALS_0311_SalePortAutocloseAmtOut_V1.5_NEWALS_REPORT_AUTOCLOSE_LOAN_RESULT": {
+                "input_excel": "input/excel/Layout_Report_Analysis_ALS_0311_SalePortAutocloseAmtOut_V1.5_NEWALS_REPORT_AUTOCLOSE_LOAN_RESULT.xlsx",
                 "sheet_name": "Generated Layout",
                 "sheet_format": "Type",
                 "sheet_field": "Field",
                 "input_file": "input/validation_report/ALS_0311/NEWALS_REPORT_AUTOCLOSE_LOAN_20260428.TXT",
-                "output_result": "test_ALS_0311_result",
-                "eliminator": "|",
+                "output_result": "Layout_Report_Analysis_ALS_0311_SalePortAutocloseAmtOut_V1.5_NEWALS_REPORT_AUTOCLOSE_LOAN_RESULT",
+                "eliminator": null,
                 "is_decoding": false,
-                "encoding": "iso8859-11"
+                "encoding": "utf-8"
             },
             "test_ALS_0318": {
                 "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
