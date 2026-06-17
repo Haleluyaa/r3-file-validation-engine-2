@@ -1,5 +1,5 @@
 {
-    "base_path": "C:\\Users\\t700362\\Documents\\check file\\r3-file-validation-engine",
+    "base_path": "/Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine",
     "execute": [
         "Layout_Report_Analysis_ALS_0063_EterHpAccountInfoOut_FISF.AM.DW.P140.AMDWSCBL.INFO_VAT",
         "test_SCB_UPDRATE_PLAN_ID_OUT_02"
