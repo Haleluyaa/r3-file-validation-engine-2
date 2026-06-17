@@ -97,7 +97,6 @@ def extract_data(file_path, encoding, spec, eliminator=''):
     if eliminator != '' and eliminator != 'None':
         print("Extract data by eliminator")
         return extract_data_by_eliminator(file_path, encoding, spec, eliminator=eliminator)
-        ### first step call readfile_dec wrapper func ###
     else:
         return extract_data_by_position(file_path, encoding, spec)
         ### first step call readfile_dec wrapper func ###
@@ -192,26 +191,82 @@ def extract_data_by_position(line, spec, **kwargs):
         result.append(replace(entry, value=value))
     return result
 
-@readfile_dec
-def extract_data_by_eliminator(line, spec, **kwargs):
+def extract_data_by_eliminator(file_path, encoding, spec, eliminator=''):
     """
-    Extract values from a delimited txt line using the spec (list of data_extract).
-    - is_section=True  : value = first character of the line (to be matched against section field)
-    - is_section=False : value = token at the field's positional index after splitting by eliminator
-    Returns a list of data_extract copies with value populated.
+    Extract values from a delimited txt file, section-aware.
+
+    When the spec has multiple sections, txt lines are mapped by file position:
+      - Section H  →  first line  (header row)
+      - Section D  →  middle lines  (data rows, everything between first and last)
+      - Section F (or any other non-H / non-D section)  →  last line  (footer row)
+
+    For single-section specs every line is validated against that one section.
+
+    '"|"' placeholder entries and FILLER entries are excluded from token mapping
+    because they mark delimiter/structural positions, not real data columns.
+
+    Records are grouped by section (H first, D middle, F last) so prepare_table
+    produces one clean sub-table per section followed by a single combined total.
     """
-    eliminator = kwargs.get('eliminator', '')
-    tokens = line.split(eliminator)
-    print(f"tokens : {tokens}")
-    print(f"len of spec : {len(spec)}")
-    spec_clearify = [item for item in spec if not item.disable]
-    result = []
-    for i, entry in enumerate(spec_clearify):
-        result.append(replace(entry, value=tokens[i]))
-    return result
+    if not os.path.isabs(file_path):
+        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        full_path = os.path.join(base_dir, file_path)
+    else:
+        full_path = file_path
+
+    print(f"Reading file: {file_path}")
+
+    with open(full_path, 'r', encoding=encoding, errors='ignore') as f:
+        lines = [line.strip() for line in f if line.strip()]
+
+    if not lines:
+        return []
+
+    def build_entries(section):
+        return [item for item in spec
+                if not item.disable
+                and (section is None or item.section == section)
+                and str(item.name).strip() != '"|"'
+                and str(item.name).lower() != 'filler']
+
+    def extract_line(line, entries):
+        tokens = line.split(eliminator)
+        print(f"tokens : {tokens}")
+        print(f"len of spec : {len(entries)}")
+        return [replace(e, value=tokens[i] if i < len(tokens) else '')
+                for i, e in enumerate(entries)]
+
+    sections_in_spec = set(entry.section for entry in spec if entry.section)
+
+    # Single-section: all lines use the same entries
+    if len(sections_in_spec) <= 1:
+        entries = build_entries(next(iter(sections_in_spec), None))
+        return [extract_line(line, entries) for line in lines]
+
+    # Multi-section: assign lines by position in file
+    h_entries = build_entries('H') if 'H' in sections_in_spec else []
+    d_entries = build_entries('D') if 'D' in sections_in_spec else []
+    other = [s for s in sections_in_spec if s not in ('H', 'D')]
+    f_section = other[0] if other else None
+    f_entries = build_entries(f_section) if f_section else []
+
+    remaining = list(lines)
+    h_lines = [remaining.pop(0)] if h_entries and remaining else []
+    f_lines = [remaining.pop(-1)] if f_entries and remaining else []
+    d_lines = remaining  # everything between first and last
+
+    data = []
+    for line in h_lines:
+        data.append(extract_line(line, h_entries))
+    for line in d_lines:
+        data.append(extract_line(line, d_entries))
+    for line in f_lines:
+        data.append(extract_line(line, f_entries))
+    return data
 
 def is_empty_or_whitespace(text:str):
     if not text or not text.strip() or text == None:
+        print(text)
         return True
     return False
 
