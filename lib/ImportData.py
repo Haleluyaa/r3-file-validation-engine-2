@@ -63,6 +63,7 @@ def build_data_structure(sheet_name, file_name):
         decimal_point = int(row['Decimal Point']) if row['Decimal Point'] not in (None, 'N/A') else 0
         min_value = row['Min'] if row['Min'] not in (None, 'N/A') else None
         max_value = row['Max'] if row['Max'] not in (None, 'N/A') else None
+        section = row['Section'] if row['Section'] not in (None, 'N/A') else None
         is_decoding = is_decoding_config
         encoding = encoding_config
         entry = data_extract(
@@ -72,7 +73,7 @@ def build_data_structure(sheet_name, file_name):
             data_type=str(row['Type']) if row['Type'] is not None else '',
             decimal_point=decimal_point,
             is_section=True if row['Section'] is not None else False,
-            section=str(row['Section']) if row['Section'] is not None else '',
+            section=section,
             Mandatory=row['Mandatory'] == 'Y',
             allow_empty=row['Allow Null'] == 'Y',
             min_value=min_value,
