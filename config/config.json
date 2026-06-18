@@ -422,6 +422,17 @@
             "is_decoding": false,
             "encoding": "utf-8"
         },
+        "Layout_Report_Analysis_ALS_0209_RcpPaySumMonthOut_AMCOPYMONTH_Copy": {
+            "input_excel": "input/excel/Layout_Report_Analysis_ALS_0209_RcpPaySumMonthOut_AMCOPYMONTH_Copy.xlsx",
+            "sheet_name": "Generated Layout",
+            "sheet_format": "Type",
+            "sheet_field": "Field",
+            "input_file": "input/validation_report/ALS_0209/AMCOPYMONTH.TXT",
+            "output_result": "Layout_Report_Analysis_ALS_0209_RcpPaySumMonthOut_AMCOPYMONTH_Copy",
+            "eliminator": null,
+            "is_decoding": true,
+            "encoding": "iso8859-11"
+        },
         "Layout_Report_Analysis_ALS_0219_EdwReasonIn_EDW_ALS_TH_REC_Yyyyymmdd_ALS": {
             "input_excel": "input/excel/Layout_Report_Analysis_ALS_0219_EdwReasonIn_EDW_ALS_OTH_REC_Yyyyymmdd_ALS.xlsx",
             "sheet_name": "Generated Layout",
@@ -532,49 +543,16 @@
             "is_decoding": false,
             "encoding": "utf-8"
         },
-        "test_ALS_0318": {
-            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
+        "Layout_Report_Analysis_ALS_0318_UploadMiscReportOut_V1.2_AMMISC050OUTddmmyy_RMR101TXT": {
+            "input_excel": "input/excel/Layout_Report_Analysis_ALS_0318_UploadMiscReportOut_V1.2_AMMISC050OUTddmmyy_RMR101TXT.xlsx",
             "sheet_name": "Generated Layout",
             "sheet_format": "Type",
             "sheet_field": "Field",
             "input_file": "input/validation_report/ALS_0318/AMMISC050OUT010426.TXT",
-            "output_result": "test_ALS_0311_result",
-            "eliminator": "|",
+            "output_result": "Layout_Report_Analysis_ALS_0318_UploadMiscReportOut_V1.2_AMMISC050OUTddmmyy_RMR101TXT",
+            "eliminator": null,
             "is_decoding": false,
-            "encoding": "iso8859-11"
-        },
-        "test_ALS_EFS_ADDRESSES": {
-            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
-            "sheet_name": "Generated Layout",
-            "sheet_format": "Type",
-            "sheet_field": "Field",
-            "input_file": "input/validation_report/ALS_EFS_ADDRESSES/ADDRESS_SUNCBS_20260430.txt",
-            "output_result": "test_ALS_EFS_ADDRESSES_result",
-            "eliminator": "|",
-            "is_decoding": false,
-            "encoding": "iso8859-11"
-        },
-        "test_ALS_EFS_BRANCHES": {
-            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
-            "sheet_name": "Generated Layout",
-            "sheet_format": "Type",
-            "sheet_field": "Field",
-            "input_file": "input/validation_report/ALS_EFS_BRANCHES/BRANCH_SUNCBS_20260427.txt",
-            "output_result": "test_ALS_EFS_BRANCHES_result",
-            "eliminator": "|",
-            "is_decoding": false,
-            "encoding": "iso8859-11"
-        },
-        "test_ALS_EFS_DISTRIBUTION_AREAS": {
-            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
-            "sheet_name": "Generated Layout",
-            "sheet_format": "Type",
-            "sheet_field": "Field",
-            "input_file": "input/validation_report/ALS_EFS_DISTRIBUTION_AREAS/DISTAREA_SUNCBS_20260424.txt",
-            "output_result": "test_ALS_EFS_DISTRIBUTION_AREAS_result",
-            "eliminator": "|",
-            "is_decoding": false,
-            "encoding": "iso8859-11"
+            "encoding": "utf-8"
         },
         "test_ALS_EFS_INSTALLMENTS": {
             "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0013_HpborOut_V1.2.xlsx",
