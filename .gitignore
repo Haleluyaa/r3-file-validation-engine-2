@@ -3,7 +3,8 @@
 *.pyo
 *.DS_Store
 venv/
-lib/__pycache__/*
+.venv/
+lib/__pycache__/
 report/*
 output/*
 input/excel/*
@@ -11,3 +12,13 @@ input/validation_report/*
 lib/__pycache__/ExportExcel.cpython-39.pyc
 lib/__pycache__/ImportData.cpython-39.pyc
 config/Claude.md
+testcase/Claude.md
+<<<<<<< HEAD
+lib/__pycache__/ImportData.cpython-39.pyc
+=======
+<<<<<<< HEAD
+lib/__pycache__/ImportData.cpython-39.pyc
+lib/__pycache__/ImportData.cpython-39.pyc
+=======
+>>>>>>> origin/main
+>>>>>>> thanawit_develop
