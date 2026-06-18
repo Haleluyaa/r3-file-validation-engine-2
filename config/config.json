@@ -103,28 +103,6 @@
             "is_decoding": false,
             "encoding": "iso8859-11"
         },
-        "Layout_Report_Analysis_ALS_0026_RpsHpbalOut_HP_ddmmyy_SOURCEFILE": {
-            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0026_RpsHpbalOut_HP_ddmmyy_SOURCEFILE.xlsx",
-            "sheet_name": "Generated Layout",
-            "sheet_format": "Type",
-            "sheet_field": "Field",
-            "input_file": "input/validation_report/outbound/ALS_0026/HP_20260510.TXT",
-            "output_result": "Layout_Report_Analysis_ALS_0026_RpsHpbalOut_HP_ddmmyy_SOURCEFILE",
-            "eliminator": null,
-            "is_decoding": false,
-            "encoding": "iso8859-11"
-        },
-        "Layout_Report_Analysis_ALS_0026_RpsHpbalOut_HP_LAW_ALS": {
-            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0026_RpsHpbalOut_HP_LAW_ALS.xlsx",
-            "sheet_name": "Generated Layout",
-            "sheet_format": "Type",
-            "sheet_field": "Field",
-            "input_file": "input/validation_report/outbound/ALS_0026/HP_LAW_20260510.TXT",
-            "output_result": "Layout_Report_Analysis_ALS_0026_RpsHpbalOut_HP_LAW_ALS",
-            "eliminator": null,
-            "is_decoding": false,
-            "encoding": "iso8859-11"
-        },
         "Layout_Report_Analysis_ALS_0041_UserEmailResultOut_ALSEMAIL_REJECT_RESULT": {
             "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0041_UserEmailResultOut_ALSEMAIL_REJECT_RESULT.xlsx",
             "sheet_name": "Generated Layout",
@@ -165,28 +143,6 @@
             "sheet_field": "Field",
             "input_file": "input/validation_report/outbound/ALS_0049/TRIAD_ALS_MGLN_PYMT_20260506.TXT",
             "output_result": "Layout_Report_Analysis_ALS_0049_TriadTransOut_TRIAD_ALS_MGLN_PYMT_INPUT",
-            "eliminator": null,
-            "is_decoding": false,
-            "encoding": "utf-8"
-        },
-        "Layout_Report_Analysis_ALS_0063_EterHpAccountInfoOut_ALS_HP_ACCOUNT_INFO_inbound": {
-            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0063_EterHpAccountInfoOut.xlsx",
-            "sheet_name": "Generated Layout",
-            "sheet_format": "Type",
-            "sheet_field": "Field",
-            "input_file": "input/validation_report/outbound/ALS_0063/ETER/ALS_HP_ACCOUNT_INFO_20260426.TXT",
-            "output_result": "Layout_Report_Analysis_ALS_0063_EterHpAccountInfoOut_ALS_HP_ACCOUNT_INFO_inbound",
-            "eliminator": null,
-            "is_decoding": false,
-            "encoding": "utf-8"
-        },
-        "Layout_Report_Analysis_ALS_0063_EterHpAccountInfoOut_FISF.AM.DW.P140.AMDWSCBL.INFO_VAT": {
-            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0063_EterHpAccountInfoOut_FISF.AM.DW.P140.AMDWSCBL.INFO_VAT.xlsx",
-            "sheet_name": "Generated Layout",
-            "sheet_format": "Type",
-            "sheet_field": "Field",
-            "input_file": "input/validation_report/outbound/ALS_0063/VAT-Mainframe/ALS_CUSTOMER_INFO_DELIM_SEMI_20260426.TXT",
-            "output_result": "Layout_Report_Analysis_ALS_0063_EterHpAccountInfoOut_FISF.AM.DW.P140.AMDWSCBL.INFO_VAT",
             "eliminator": null,
             "is_decoding": false,
             "encoding": "utf-8"
