@@ -1,19 +1,85 @@
 {
     "base_path": "/Users/s96681/works/Assignments/Feedfile_R3.2/r3-file-validation-engine",
     "execute": [
-        "Layout_Dump_Analysis_AMBHRT00_10_AM_AMBHRT00_L10_Dyymmdd"
+        "Layout_Dump_Analysis_AMCFRT00_AM_AMCFRT00_L10_Dyymmdd"
     ],
     "Job_configured": {
+        "Layout_Dump_Analysis_AMCTLUUA_AM_AMCTLUUA_L10_Dyymmdd": {
+            "input_excel": "input/excel/Dump/Layout_Dump_Analysis_AMCTLUUA_AM_AMCTLUUA_L10_Dyymmdd.xlsx",
+            "sheet_name": "Generated Layout",
+            "sheet_format": "Type",
+            "sheet_field": "Field",
+            "input_file": "input/validation_report/Data_Dump_file_Petch_Pond/AMCTLUUA/AM_AMCTLUUA_L10_D260519.dat",
+            "output_result": "Layout_Dump_Analysis_AMCTLUUA_AM_AMCTLUUA_L10_Dyymmdd",
+            "eliminator": null,
+            "is_decoding": false,
+            "encoding": "TIS-620"
+        },
+        "Layout_Dump_Analysis_AMCFRT00_AM_AMCFRT00_L10_Dyymmdd": {
+            "input_excel": "input/excel/Dump/Layout_Dump_Analysis_AMCFRT00_AM_AMCFRT00_L10_Dyymmdd.xlsx",
+            "sheet_name": "Generated Layout",
+            "sheet_format": "Type",
+            "sheet_field": "Field",
+            "input_file": "input/validation_report/Data_Dump_file_Petch_Pond/AMCFRT00/AM_AMCFRT00_L10_D260426.dat",
+            "output_result": "Layout_Dump_Analysis_AMCFRT00_AM_AMCFRT00_L10_Dyymmdd",
+            "eliminator": null,
+            "is_decoding": false,
+            "encoding": "TIS-620"
+        },
+        "Layout_Dump_Analysis_AMBHRT00_11_AM_AMBHRT00_L11_Dyymmdd": {
+            "input_excel": "input/excel/Dump/Layout_Dump_Analysis_AMBHRT00_11_AM_AMBHRT00_L11_Dyymmdd.xlsx",
+            "sheet_name": "Generated Layout",
+            "sheet_format": "Type",
+            "sheet_field": "Field",
+            "input_file": "input/validation_report/Data_Dump_file_Petch_Pond/AMBHRT00_11/AM_AMBHRT00_L11_D260518.dat",
+            "output_result": "Layout_Dump_Analysis_AMBHRT00_11_AM_AMBHRT00_L11_Dyymmdd",
+            "eliminator": null,
+            "is_decoding": false,
+            "encoding": "TIS-620"
+        },
+        "Layout_Report_Analysis_ALS_0026_RpsHpbalOut_HP_ALS": {
+            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0026_RpsHpbalOut_HP_ALS 1.xlsx",
+            "sheet_name": "Generated Layout",
+            "sheet_format": "Type",
+            "sheet_field": "Field",
+            "input_file": "input/validation_report/outbound/ALS_0026/HP_100526.TXT",
+            "output_result": "Layout_Report_Analysis_ALS_0026_RpsHpbalOut_HP_ALS",
+            "eliminator": null,
+            "is_decoding": false,
+            "encoding": "utf-8"
+        },
+        "Layout_Report_Analysis_ALS_0026_RpsHpbalOut_HP_ddmmyy_SOURCEFILE": {
+            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0026_RpsHpbalOut_HP_ALS 1.xlsx",
+            "sheet_name": "Generated Layout",
+            "sheet_format": "Type",
+            "sheet_field": "Field",
+            "input_file": "input/validation_report/outbound/ALS_0026/HP_20260510.TXT",
+            "output_result": "Layout_Report_Analysis_ALS_0026_RpsHpbalOut_HP_ddmmyy_SOURCEFILE",
+            "eliminator": null,
+            "is_decoding": false,
+            "encoding": "iso8859-11"
+        },
+        "Layout_Report_Analysis_ALS_0026_RpsHpbalOut_HP_LAW_ALS": {
+            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0026_RpsHpbalOut_HP_ALS 1.xlsx",
+            "sheet_name": "Generated Layout",
+            "sheet_format": "Type",
+            "sheet_field": "Field",
+            "input_file": "input/validation_report/outbound/ALS_0026/HP_LAW_20260510.TXT",
+            "output_result": "Layout_Report_Analysis_ALS_0026_RpsHpbalOut_HP_LAW_ALS",
+            "eliminator": null,
+            "is_decoding": false,
+            "encoding": "iso8859-11"
+        },
         "Layout_Report_Analysis_ALS_0063_EterHpAccountInfoOut_ALS_HP_ACCOUNT_INFO_inbound": {
-            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0209_RcpPaySumMonthOut_AMCOPYMONTH_Copy.xlsx",
+            "input_excel": "input/excel/data_12_05_2026/Layout_Report_Analysis_ALS_0063_EterHpAccountInfoOut.xlsx",
             "sheet_name": "Generated Layout",
             "sheet_format": "Type",
             "sheet_field": "Field",
             "input_file": "input/validation_report/outbound/ALS_0063/ETER/ALS_HP_ACCOUNT_INFO_20260426.TXT",
             "output_result": "Layout_Report_Analysis_ALS_0063_EterHpAccountInfoOut_ALS_HP_ACCOUNT_INFO_inbound",
-            "eliminator": ";",
+            "eliminator": null,
             "is_decoding": false,
-            "encoding": "iso8859-11"
+            "encoding": "TIS-620"
         },
         "Layout_Dump_Analysis_AMBHRT00_10_AM_AMBHRT00_L10_Dyymmdd": {
             "input_excel": "input/excel/generated_layouts_grN1_Z3xzS0WOL3A_20260611/Layout_Dump_Analysis_AMBHRT00_10_AM_AMBHRT00_L10_Dyymmdd.xlsx",

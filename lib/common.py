@@ -145,8 +145,8 @@ def validate_extract_data(extract_data):
                 fail_reasons.append('Mandatory')
 
             # Validate Allow Null — field.allow_empty=False means value must not be empty
-            if not field.allow_empty and (field.value is None or field.value == ''):
-                fail_reasons.append('Allow Null')
+            if not field.allow_empty and is_empty_or_whitespace(field.value):
+                fail_reasons.append('Not allow null')
 
             # Validate Pattern — use raw value for whitespace pattern, stripped otherwise
             if field.pattern:
@@ -225,9 +225,9 @@ def extract_data_by_eliminator(file_path, encoding, spec, eliminator=''):
     def build_entries(section):
         return [item for item in spec
                 if not item.disable
-                and (section is None or item.section == section)
-                and str(item.name).strip() != '"|"'
-                and str(item.name).lower() != 'filler']
+                and (section is None or item.section == section)]
+                # and str(item.name).strip() != '"|"'
+                # and str(item.name).lower() != 'filler']
 
     def extract_line(line, entries):
         tokens = line.split(eliminator)
